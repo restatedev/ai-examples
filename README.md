@@ -31,7 +31,7 @@ There are three ways to build durable agents with Restate. **We recommend the fi
 2. **Custom / DIY**: Build directly on Restate when you need custom agent logic or more control. Use the **[agent reference architecture](https://github.com/restatedev/agent)** as a starting point.
 3. **An agent SDK integration**: Use Restate with frameworks such as Vercel AI, OpenAI Agents, Google ADK, Pydantic AI, or LangChain. See the templates and examples below.
 
-The reference architecture is also useful for agents built with agentlib: its patterns for session management, queuing, steering, interruption, and approvals can help you build the surrounding application.
+For agents built with agentlib, the **[agent reference architecture on agentlib](agentlib/reference-architecture/README.md)** shows how to build the surrounding application: session management, queuing, steering, interruption, approvals, and a web UI.
 
 ## Using AI coding tools
 
@@ -123,10 +123,11 @@ Restate integrates with popular Agent SDKs and with all LLM SDKs (only abstracti
 
 ## Advanced Examples
 
-Larger, end-to-end applications (in separate repos) showing how Restate holds up in real-world agentic systems.
+Larger, end-to-end applications showing how Restate holds up in real-world agentic systems. All but the first are in separate repos.
 
 | Example                                                                                                                                                      | Code |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------|------|
+| **Agent reference architecture on agentlib**: The reference architecture rebuilt on agentlib, with a web UI, approvals, memories, schedules, and child agents | [<img src="https://skillicons.dev/icons?i=ts&theme=light" width="24" height="24">](agentlib/reference-architecture/README.md) |
 | **Agent reference architecture**: Custom agents with session management, queuing, steering, interruption, approvals, and parallel tools and subagents | [<img src="https://skillicons.dev/icons?i=ts&theme=light" width="24" height="24">](https://github.com/restatedev/agent) |
 | **Coding agent**: orchestrates multi-turn conversations and coordinates subagents over sandboxed task execution                                              | [<img src="https://skillicons.dev/icons?i=ts&theme=light" width="24" height="24">](https://github.com/igalshilman/agent47) |
 | **Deep Research Agent**: Autonomous multi-day research agent (news digests, human-approved plans, parallel investigations) with Restate + LangChain + Tavily | [<img src="https://skillicons.dev/icons?i=python&theme=light" width="24" height="24">](https://github.com/gvdongen/resilient-research-agent) |

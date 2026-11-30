@@ -1,0 +1,41 @@
+{
+  "name": "@restate-agents/types",
+  "version": "0.0.1",
+  "description": "Public wire contracts for the Restate agent runtime.",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./services": {
+      "types": "./dist/services.d.ts",
+      "default": "./dist/services.js"
+    },
+    "./targets": {
+      "types": "./dist/targets.d.ts",
+      "default": "./dist/targets.js"
+    },
+    "./tool-grants": {
+      "types": "./dist/tool-grants.d.ts",
+      "default": "./dist/tool-grants.js"
+    },
+    "./runtime-notes": {
+      "types": "./dist/runtime-notes.d.ts",
+      "default": "./dist/runtime-notes.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc --noEmitOnError"
+  },
+  "dependencies": {
+    "@restatedev/restate-sdk-gen": "^1.18.4",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

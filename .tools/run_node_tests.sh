@@ -18,6 +18,7 @@ npm_install_check $PROJECT_ROOT/vercel-ai/tour-of-agents
 # agentlib examples (published agentlib package)
 npm_install_check "$PROJECT_ROOT/agentlib/template"
 npm_install_check "$PROJECT_ROOT/agentlib/examples"
+npm_install_check "$PROJECT_ROOT/agentlib/reference-architecture"
 
 # Restate-only examples
 npm_install_check $PROJECT_ROOT/typescript-restate-only/template

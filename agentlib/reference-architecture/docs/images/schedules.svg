@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" width="1000" height="330" role="img" aria-label="Animation: a daily schedule fires on Monday and starts a turn; on Tuesday it fires while the service is down and is delivered once the service is back; on Wednesday it fires again.">
+<style>
+:root { --bg:#ffffff; --ink:#1b1f24; --muted:#59636e; --stroke:#d0d7de; --lane:#f6f8fa;
+  --ok:#1a7f37; --ok-bg:#dafbe1; --bad:#cf222e; --bad-bg:#ffebe9; --warn:#9a6700; --warn-bg:#fff8c5;
+  --user:#f6f8fa; --model:#f3efff; --tool:#eaf4ff; --reply:#fff4e8; --accent:#8250df; --tool-bar:#54aeff;
+  --tool-bar-2:#0969da; --reply-ink:#bc4c00; --user-ink:#6e7781; --tool-ink:#0969da;
+  --shadow:rgba(31,35,40,0.10); --glow:rgba(130,80,223,0.45); }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#0d1117; --ink:#e6edf3; --muted:#9198a1; --stroke:#30363d; --lane:#161b22;
+    --ok:#3fb950; --ok-bg:#12261e; --bad:#f85149; --bad-bg:#2d1214; --warn:#d29922; --warn-bg:#2b2111;
+    --user:#161b22; --model:#1f1935; --tool:#0f2238; --reply:#2a1c0e; --accent:#a371f7; --tool-bar:#388bfd;
+    --tool-bar-2:#79c0ff; --reply-ink:#f0883e; --user-ink:#8b949e; --tool-ink:#58a6ff;
+    --shadow:rgba(0,0,0,0.45); --glow:rgba(163,113,247,0.55); }
+}
+svg { background: var(--bg); }
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--ink); }
+.lane { fill: var(--lane); stroke: var(--stroke); stroke-opacity: 0.55; }
+.lane-label { font-size: 13px; font-weight: 600; fill: var(--muted); }
+.lane-sub { font-size: 11.5px; fill: var(--muted); }
+.chip { transform-box: fill-box; transform-origin: 50% 50%; }
+.chip rect { stroke: var(--stroke); }
+.chip > rect:first-child { filter: drop-shadow(0 2px 3px var(--shadow)); }
+.chip rect.stripe { stroke: none; fill: var(--user-ink); }
+.chip.model rect.stripe, .chip.code rect.stripe { fill: var(--accent); }
+.chip.tool rect.stripe { fill: var(--tool-ink); }
+.chip.reply rect.stripe { fill: var(--reply-ink); }
+.chip.ok rect.stripe { fill: var(--ok); }
+.chip.bad rect.stripe { fill: var(--bad); }
+.chip.warn rect.stripe { fill: var(--warn); }
+.chip.user rect { fill: var(--user); }
+.chip.model rect { fill: var(--model); }
+.chip.tool rect { fill: var(--tool); }
+.chip.reply rect { fill: var(--reply); }
+.chip.ok rect { fill: var(--ok-bg); stroke: var(--ok); }
+.chip.bad rect { fill: var(--bad-bg); stroke: var(--bad); }
+.chip.warn rect { fill: var(--warn-bg); stroke: var(--warn); }
+.chip-t { font-size: 12.5px; font-weight: 600; }
+.chip-s { font-size: 12px; fill: var(--muted); }
+.bar { transform-box: fill-box; transform-origin: 0 50%; }
+.bar.tool { fill: url(#toolGradient); }
+.bar.ok { fill: var(--ok); }
+.bar.wait { fill: var(--warn-bg); stroke: var(--warn); stroke-width: 2; stroke-dasharray: 6 5; animation: march 1s linear infinite; }
+@keyframes march { to { stroke-dashoffset: -22; } }
+.bar.bad { fill: var(--bad); }
+.chip.code rect { fill: var(--lane); stroke: var(--accent); }
+.chip.code .chip-t { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; font-size: 12px; }
+.chip.code .chip-s { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+.msg.user { fill: var(--muted); }
+.msg.assistant { fill: var(--tool-bar); }
+.summary rect { fill: var(--model); stroke: var(--accent); }
+.bracket { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+.row-label { font-size: 13px; font-weight: 600; fill: var(--muted); }
+.bar.idle { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 6 5; animation: march 1s linear infinite; }
+.bar-t { font-size: 12px; font-weight: 600; }
+.bar-t.on-bar { fill: #ffffff; }
+.mark { transform-box: fill-box; transform-origin: 50% 50%; }
+.mark circle { stroke-width: 1.5; }
+.mark text { font-size: 10.5px; font-weight: 800; text-anchor: middle; }
+.mark.bad circle { fill: var(--bad-bg); stroke: var(--bad); }
+.mark.bad text { fill: var(--bad); }
+.mark.ok circle { fill: var(--ok-bg); stroke: var(--ok); }
+.mark.ok text { fill: var(--ok); }
+.mark.accent circle { fill: var(--model); stroke: var(--accent); }
+.mark.accent text { fill: var(--accent); }
+.playhead { opacity: 0; }
+.playhead line { stroke: var(--accent); stroke-width: 2; filter: drop-shadow(0 0 3px var(--glow)); }
+.playhead circle { fill: var(--accent); filter: drop-shadow(0 0 4px var(--glow)); }
+.caption text { font-size: 15px; }
+.caption .step { fill: var(--accent); }
+.caption .step-n { fill: #ffffff; font-size: 11.5px; font-weight: 700; text-anchor: middle; }
+.axis { font-size: 11.5px; fill: var(--muted); }
+.break { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.link path { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 3; opacity: 0.8; }
+.link polygon { fill: var(--accent); opacity: 0.8; }
+.cap21, .cap22 { opacity: 0; }
+@keyframes e1 { 0%, 0.99% { opacity: 0; transform: translateY(5px) scale(0.94) } 2.20% { opacity: 1; transform: translateY(-1px) scale(1.02) } 3.20%, 93% { opacity: 1; transform: none } 98%, 100% { opacity: 0; transform: none } }
+@keyframes e2 { 0%, 19.99% { opacity: 0; transform: translateY(5px) scale(0.94) } 21.20% { opacity: 1; transform: translateY(-1px) scale(1.02) } 22.20%, 93% { opacity: 1; transform: none } 98%, 100% { opacity: 0; transform: none } }
+@keyframes e3 { 0%, 21.99% { opacity: 0; transform: translateY(5px) scale(0.94) } 23.20% { opacity: 1; transform: translateY(-1px) scale(1.02) } 24.20%, 93% { opacity: 1; transform: none } 98%, 100% { opacity: 0; transform: none } }
+@keyframes e4 { 0%, 21.99% { opacity: 0; transform: translateY(5px) scale(0.94) } 23.20% { opacity: 1; transform: translateY(-1px) scale(1.02) } 24.20%, 93% { opacity: 1; transform: none } 98%, 100% { opacity: 0; transform: none } }
+@keyframes e5 { 0%, 35.99% { opacity: 0; transform: translateY(5px) scale(0.94) } 37.20% { opacity: 1; transform: translateY(-1px) scale(1.02) } 38.20%, 93% { opacity: 1; transform: none } 98%, 100% { opacity: 0; transform: none } }
+@keyframes e6 { 0%, 32.99% { opacity: 0; transform: translateY(5px) scale(0.94) } 34.20% { opacity: 1; transform: translateY(-1px) scale(1.02) } 35.20%, 93% { opacity: 1; transform: none } 98%, 100% { opacity: 0; transform: none } }
+@keyframes g7 { 0%, 0.00% { opacity: 0; transform: scaleX(0.001) } 0.00% { opacity: 1; transform: scaleX(0.001) } 42.00%, 93% { opacity: 1; transform: scaleX(1) } 98%, 100% { opacity: 0; transform: scaleX(1) } }
+@keyframes e8 { 0%, 0.99% { opacity: 0; transform: translateY(5px) scale(0.94) } 2.20% { opacity: 1; transform: translateY(-1px) scale(1.02) } 3.20%, 93% { opacity: 1; transform: none } 98%, 100% { opacity: 0; transform: none } }
+@keyframes g9 { 0%, 41.99% { opacity: 0; transform: scaleX(0.001) } 42.00% { opacity: 1; transform: scaleX(0.001) } 56.00%, 93% { opacity: 1; transform: scaleX(1) } 98%, 100% { opacity: 0; transform: scaleX(1) } }
+@keyframes e10 { 0%, 42.99% { opacity: 0; transform: translateY(5px) scale(0.94) } 44.20% { opacity: 1; transform: translateY(-1px) scale(1.02) } 45.20%, 93% { opacity: 1; transform: none } 98%, 100% { opacity: 0; transform: none } }
+@keyframes g11 { 0%, 55.99% { opacity: 0; transform: scaleX(0.001) } 56.00% { opacity: 1; transform: scaleX(0.001) } 86.00%, 93% { opacity: 1; transform: scaleX(1) } 98%, 100% { opacity: 0; transform: scaleX(1) } }
+@keyframes e12 { 0%, 56.99% { opacity: 0; transform: translateY(5px) scale(0.94) } 58.20% { opacity: 1; transform: translateY(-1px) scale(1.02) } 59.20%, 93% { opacity: 1; transform: none } 98%, 100% { opacity: 0; transform: none } }
+@keyframes e13 { 0%, 45.99% { opacity: 0; transform: translateY(5px) scale(0.94) } 47.20% { opacity: 1; transform: translateY(-1px) scale(1.02) } 48.20%, 93% { opacity: 1; transform: none } 98%, 100% { opacity: 0; transform: none } }
+@keyframes e14 { 0%, 56.99% { opacity: 0; transform: translateY(5px) scale(0.94) } 58.20% { opacity: 1; transform: translateY(-1px) scale(1.02) } 59.20%, 93% { opacity: 1; transform: none } 98%, 100% { opacity: 0; transform: none } }
+@keyframes e15 { 0%, 56.99% { opacity: 0; transform: translateY(5px) scale(0.94) } 58.20% { opacity: 1; transform: translateY(-1px) scale(1.02) } 59.20%, 93% { opacity: 1; transform: none } 98%, 100% { opacity: 0; transform: none } }
+@keyframes e16 { 0%, 69.99% { opacity: 0; transform: translateY(5px) scale(0.94) } 71.20% { opacity: 1; transform: translateY(-1px) scale(1.02) } 72.20%, 93% { opacity: 1; transform: none } 98%, 100% { opacity: 0; transform: none } }
+@keyframes e17 { 0%, 66.99% { opacity: 0; transform: translateY(5px) scale(0.94) } 68.20% { opacity: 1; transform: translateY(-1px) scale(1.02) } 69.20%, 93% { opacity: 1; transform: none } 98%, 100% { opacity: 0; transform: none } }
+@keyframes e18 { 0%, 72.99% { opacity: 0; transform: translateY(5px) scale(0.94) } 74.20% { opacity: 1; transform: translateY(-1px) scale(1.02) } 75.20%, 93% { opacity: 1; transform: none } 98%, 100% { opacity: 0; transform: none } }
+@keyframes e19 { 0%, 74.99% { opacity: 0; transform: translateY(5px) scale(0.94) } 76.20% { opacity: 1; transform: translateY(-1px) scale(1.02) } 77.20%, 93% { opacity: 1; transform: none } 98%, 100% { opacity: 0; transform: none } }
+@keyframes e20 { 0%, 74.99% { opacity: 0; transform: translateY(5px) scale(0.94) } 76.20% { opacity: 1; transform: translateY(-1px) scale(1.02) } 77.20%, 93% { opacity: 1; transform: none } 98%, 100% { opacity: 0; transform: none } }
+@keyframes playhead { 0% { opacity: 1; transform: translateX(0px) } 86% { opacity: 1; transform: translateX(805.0px) } 89%, 100% { opacity: 0; transform: translateX(805.0px) } }
+@keyframes cap21 { 0% { opacity: 1 } 39.20% { opacity: 1 } 40.00%, 100% { opacity: 0 } }
+@keyframes cap22 { 0%, 39.99% { opacity: 0 } 40.80% { opacity: 1 } 67.20% { opacity: 1 } 68.00%, 100% { opacity: 0 } }
+@keyframes cap23 { 0%, 67.99% { opacity: 0 } 68.80% { opacity: 1 } 100% { opacity: 1 } }
+.e1 { animation: e1 16s linear infinite; }
+.e2 { animation: e2 16s linear infinite; }
+.e3 { animation: e3 16s linear infinite; }
+.e4 { animation: e4 16s linear infinite; }
+.e5 { animation: e5 16s linear infinite; }
+.e6 { animation: e6 16s linear infinite; }
+.g7 { animation: g7 16s linear infinite; }
+.e8 { animation: e8 16s linear infinite; }
+.g9 { animation: g9 16s linear infinite; }
+.e10 { animation: e10 16s linear infinite; }
+.g11 { animation: g11 16s linear infinite; }
+.e12 { animation: e12 16s linear infinite; }
+.e13 { animation: e13 16s linear infinite; }
+.e14 { animation: e14 16s linear infinite; }
+.e15 { animation: e15 16s linear infinite; }
+.e16 { animation: e16 16s linear infinite; }
+.e17 { animation: e17 16s linear infinite; }
+.e18 { animation: e18 16s linear infinite; }
+.e19 { animation: e19 16s linear infinite; }
+.e20 { animation: e20 16s linear infinite; }
+.playhead { animation: playhead 16s linear infinite; }
+.cap21 { animation: cap21 16s linear infinite; }
+.cap22 { animation: cap22 16s linear infinite; }
+.cap23 { animation: cap23 16s linear infinite; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs><linearGradient id="toolGradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color: var(--tool-bar)"/><stop offset="1" style="stop-color: var(--tool-bar-2)"/></linearGradient></defs>
+<rect class="lane" x="16" y="20" width="968" height="64" rx="10"/>
+<text class="lane-label" x="32" y="52">Restate</text>
+<text class="lane-sub" x="32" y="68">timers</text>
+<rect class="lane" x="16" y="94" width="968" height="64" rx="10"/>
+<text class="lane-label" x="32" y="131">Agent</text>
+<rect class="lane" x="16" y="168" width="968" height="64" rx="10"/>
+<text class="lane-label" x="32" y="200">Process</text>
+<text class="lane-sub" x="32" y="216">agent service</text>
+<g class="chip user e1">
+<rect x="179.4" y="108" width="170" height="44" rx="8"/>
+<rect class="stripe" x="184.4" y="115" width="3" height="30" rx="1.5"/>
+<text class="chip-t" x="193.4" y="127">createSchedule</text>
+<text class="chip-s" x="193.4" y="144">daily 08:00: weather</text>
+</g>
+<g class="chip ok e2">
+<rect x="357.2" y="34" width="100" height="44" rx="8"/>
+<rect class="stripe" x="362.2" y="41" width="3" height="30" rx="1.5"/>
+<text class="chip-t" x="371.2" y="53">fire</text>
+<text class="chip-s" x="371.2" y="70">Mon 08:00</text>
+</g>
+<g class="chip reply e3">
+<rect x="375.9" y="108" width="110" height="44" rx="8"/>
+<rect class="stripe" x="380.9" y="115" width="3" height="30" rx="1.5"/>
+<text class="chip-t" x="389.9" y="127">turn</text>
+<text class="chip-s" x="389.9" y="144">Berlin 12°C</text>
+</g>
+<g class="link e4"><path d="M 391.9 80 V 101"/><polygon points="387.9,101 395.9,101 391.9,106"/></g>
+<g class="e5"><polyline class="break" points="502.0,24 512.0,34 502.0,44 512.0,54 502.0,64 512.0,74 502.0,84 512.0,94 502.0,104 512.0,114 502.0,124 512.0,134 502.0,144 512.0,154 502.0,164 512.0,174 502.0,184 512.0,194 502.0,204 512.0,214 502.0,224"/><text class="axis" x="507.0" y="16" text-anchor="middle"></text></g>
+<text class="axis e6" x="478.9" y="250">next day</text>
+<g class="bar g7"><rect class="bar ok" x="170.0" y="193" width="393.1" height="14" rx="7"/></g>
+<text class="bar-t on-bar e8" x="180.0" y="204">running</text>
+<g class="bar g9"><rect class="bar bad" x="563.1" y="193" width="131.0" height="14" rx="7"/></g>
+<text class="bar-t on-bar e10" x="573.1" y="204">down: outage</text>
+<g class="bar g11"><rect class="bar ok" x="694.2" y="193" width="280.8" height="14" rx="7"/></g>
+<text class="bar-t on-bar e12" x="704.2" y="204">running</text>
+<g class="chip warn e13">
+<rect x="600.6" y="34" width="100" height="44" rx="8"/>
+<rect class="stripe" x="605.6" y="41" width="3" height="30" rx="1.5"/>
+<text class="chip-t" x="614.6" y="53">fire</text>
+<text class="chip-s" x="614.6" y="70">Tue 08:00</text>
+</g>
+<g class="chip ok e14">
+<rect x="703.5" y="108" width="110" height="44" rx="8"/>
+<rect class="stripe" x="708.5" y="115" width="3" height="30" rx="1.5"/>
+<text class="chip-t" x="717.5" y="127">delivered</text>
+<text class="chip-s" x="717.5" y="144">once it is back</text>
+</g>
+<g class="link e15"><path d="M 719.5 80 V 101"/><polygon points="715.5,101 723.5,101 719.5,106"/></g>
+<g class="e16"><polyline class="break" points="820.2,24 830.2,34 820.2,44 830.2,54 820.2,64 830.2,74 820.2,84 830.2,94 820.2,104 830.2,114 820.2,124 830.2,134 820.2,144 830.2,154 820.2,164 830.2,174 820.2,184 830.2,194 820.2,204 830.2,214 820.2,224"/><text class="axis" x="825.2" y="16" text-anchor="middle"></text></g>
+<text class="axis e17" x="797.2" y="250">next day</text>
+<g class="chip ok e18">
+<rect x="853.3" y="34" width="100" height="44" rx="8"/>
+<rect class="stripe" x="858.3" y="41" width="3" height="30" rx="1.5"/>
+<text class="chip-t" x="867.3" y="53">fire</text>
+<text class="chip-s" x="867.3" y="70">Wed 08:00</text>
+</g>
+<g class="chip reply e19">
+<rect x="872.0" y="108" width="110" height="44" rx="8"/>
+<rect class="stripe" x="877.0" y="115" width="3" height="30" rx="1.5"/>
+<text class="chip-t" x="886.0" y="127">turn</text>
+<text class="chip-s" x="886.0" y="144">Berlin 15°C</text>
+</g>
+<g class="link e20"><path d="M 888.0 80 V 101"/><polygon points="884.0,101 892.0,101 888.0,106"/></g>
+<g class="playhead"><line x1="170" y1="20" x2="170" y2="232"/><circle cx="170" cy="20" r="4"/></g>
+<g class="caption cap21"><circle class="step" cx="33" cy="287.0" r="9"/><text class="step-n" x="33" y="291.0">1</text><text x="50" y="292">A schedule delivers a message to the agent later, once or on a recurrence.</text></g>
+<g class="caption cap22"><circle class="step" cx="33" cy="287.0" r="9"/><text class="step-n" x="33" y="291.0">2</text><text x="50" y="292">Its timers live in Restate. A firing while the service is down is delivered once it is back.</text></g>
+<g class="caption cap23"><circle class="step" cx="33" cy="287.0" r="9"/><text class="step-n" x="33" y="291.0">3</text><text x="50" y="292">No cron and no separate scheduler: each firing starts a turn like any other message.</text></g>
+</svg>

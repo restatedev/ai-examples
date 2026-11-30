@@ -3,7 +3,8 @@
 Runnable examples of agents and workflows built with [Restate agentlib](https://github.com/restatedev/agentlib).
 Examples 01-10 cover the basics, from tool calls to
 session management. The remaining examples cover coding agents, routing, MCP, AG-UI,
-skills, and forked agents.
+skills, and forked agents. For a complete agent application with a web UI, see the
+[agent reference architecture on agentlib](../reference-architecture/README.md).
 
 | Example | Pattern                                 | Source                                                             |
 | ------- | --------------------------------------- | ------------------------------------------------------------------ |
