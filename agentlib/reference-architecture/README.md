@@ -196,12 +196,15 @@ curl localhost:8080/AgentSession/demo/history --json '{"from":0,"limit":100}'
   four minutes, then stop `npm run dev:service` and start it again. The turn
   continues where it was. The Restate UI at `http://localhost:9070` shows
   every model call and tool result in the turn's journal.
-- **Approve after a restart.** Ask the agent to get your approval before it
-  looks up the weather in Paris. While the approval waits in the UI, restart
-  the service, then approve. The turn continues from the approval.
+- **Approve after a restart.** Ask the agent to "look up the weather in
+  Paris, but first request my approval with the human approval tool". Name
+  the tool: otherwise the model may ask for approval in a chat message
+  instead. While the approval waits in the UI, restart the service, then
+  approve. The turn continues from the approval.
 - **Miss a schedule.** Ask the agent to remind you in two minutes to stretch,
-  and stop the service for three minutes. The reminder starts a turn as soon
-  as the service is back.
+  and stop the service for three minutes. While the service is down, Restate
+  retries the call that fires the reminder, at intervals of up to a minute.
+  The reminder starts a turn within a minute of the service coming back.
 
 ## Customize it
 
