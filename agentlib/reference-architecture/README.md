@@ -337,9 +337,7 @@ A coding agent with the Restate plugin can do this from a prompt such as:
 
 The end-to-end tests drive agents through the Restate ingress against a
 scripted OpenAI-compatible model, so they check a rebuilt turn against the
-same behavior. For a complete example of a hand-written loop, see the
-original [agent reference architecture](https://github.com/restatedev/agent),
-which has the same controller and session without agentlib.
+same behavior.
 
 ## Before you run it in production
 
@@ -394,7 +392,5 @@ it. Run `npm run build` to type-check all packages and build the UI, and
 - [Configuration](docs/configuration.md): models, limits, MCP servers and the
   environment.
 - [Sandboxes](docs/sandboxes.md) and [schedules](docs/schedules.md).
-- [Compared with the original reference](docs/compared-with-reference.md):
-  what changed when the architecture moved to agentlib.
 - [agentlib documentation](https://docs.restate.dev/agentlib) and its
   [numbered tutorial](https://github.com/restatedev/agentlib/tree/main/packages/examples).

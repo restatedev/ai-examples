@@ -14,9 +14,6 @@ needs; there is no account or login.
    environment and the UI.
 4. [Schedules](schedules.md) and [sandboxes](sandboxes.md): timers and the
    agent's persistent workspace.
-5. [Compared with the original reference](compared-with-reference.md): what
-   changed when the architecture moved to agentlib, and the agentlib changes
-   the app would use.
 
 [PROJECT.md](../PROJECT.md) maps the source tree.
 

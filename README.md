@@ -28,10 +28,10 @@ Restate is a durable runtime for agents and backends. It gives you:
 There are three ways to build durable agents with Restate. **We recommend the first two:**
 
 1. **[agentlib](agentlib/examples/README.md)**: Start here for initial proofs of concept, simple agents, or any agent whose logic fits agentlib's abstractions.
-2. **Custom / DIY**: Build directly on Restate when you need custom agent logic or more control. Use the **[agent reference architecture](https://github.com/restatedev/agent)** as a starting point.
+2. **Custom / DIY**: Build directly on Restate when you need custom agent logic or more control. Use the **[agent reference architecture](agentlib/reference-architecture/README.md)** as a starting point, and [replace agentlib with your own agent loop](agentlib/reference-architecture/README.md#build-your-own-harness-on-restate).
 3. **An agent SDK integration**: Use Restate with frameworks such as Vercel AI, OpenAI Agents, Google ADK, Pydantic AI, or LangChain. See the templates and examples below.
 
-For agents built with agentlib, the **[agent reference architecture on agentlib](agentlib/reference-architecture/README.md)** shows how to build the surrounding application: session management, queuing, steering, interruption, approvals, and a web UI.
+The reference architecture runs on agentlib, so it also shows how to build the application around an agentlib agent: session management, queuing, steering, interruption, approvals, and a web UI.
 
 ## Using AI coding tools
 
@@ -127,8 +127,7 @@ Larger, end-to-end applications showing how Restate holds up in real-world agent
 
 | Example                                                                                                                                                      | Code |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------|------|
-| **Agent reference architecture on agentlib**: The reference architecture rebuilt on agentlib, with a web UI, approvals, memories, schedules, and child agents | [<img src="https://skillicons.dev/icons?i=ts&theme=light" width="24" height="24">](agentlib/reference-architecture/README.md) |
-| **Agent reference architecture**: Custom agents with session management, queuing, steering, interruption, approvals, and parallel tools and subagents | [<img src="https://skillicons.dev/icons?i=ts&theme=light" width="24" height="24">](https://github.com/restatedev/agent) |
+| **Agent reference architecture**: Custom agents with session management, queuing, steering, interruption, approvals, and parallel tools and subagents, built on agentlib with a web UI | [<img src="https://skillicons.dev/icons?i=ts&theme=light" width="24" height="24">](agentlib/reference-architecture/README.md) |
 | **Coding agent**: orchestrates multi-turn conversations and coordinates subagents over sandboxed task execution                                              | [<img src="https://skillicons.dev/icons?i=ts&theme=light" width="24" height="24">](https://github.com/igalshilman/agent47) |
 | **Deep Research Agent**: Autonomous multi-day research agent (news digests, human-approved plans, parallel investigations) with Restate + LangChain + Tavily | [<img src="https://skillicons.dev/icons?i=python&theme=light" width="24" height="24">](https://github.com/gvdongen/resilient-research-agent) |
 | **Supervisor Agent**: Supervisor pattern with policy gates, audit trails, and escalation ladders for security remediation workflows                          | [<img src="https://skillicons.dev/icons?i=ts&theme=light" width="24" height="24">](https://github.com/gvdongen/resilient-supervisor-agent) |
