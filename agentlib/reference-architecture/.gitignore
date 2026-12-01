@@ -1,0 +1,30 @@
+# Node
+node_modules
+dist
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# local launcher with live Modal credentials — must never be committed
+modal.sh
+# local ngrok agent config holds an API key — must never be committed
+ngrok.yml
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# Restate
+.restate
+restate-data
+
+
+.idea

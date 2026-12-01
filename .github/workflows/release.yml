@@ -43,6 +43,7 @@ jobs:
             python-restate-agent-examples.zip
             typescript-agentlib-template.zip
             typescript-agentlib-examples.zip
+            typescript-agentlib-reference-architecture.zip
             typescript-vercel-ai-examples.zip
             typescript-vercel-ai-template.zip
             typescript-vercel-ai-template-nextjs.zip

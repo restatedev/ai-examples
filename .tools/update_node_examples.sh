@@ -6,13 +6,20 @@ NEW_VERSION=$1
 SELF_PATH=${BASH_SOURCE[0]:-"$(command -v -- "$0")"}
 PROJECT_ROOT="$(dirname "$SELF_PATH")/.."
 
+# bump_restate_sdk_deps <project_dir> [workspace]
+# With a workspace path relative to <project_dir>, bumps that npm workspace's dependencies.
 function bump_restate_sdk_deps() {
     local project_dir=$1
-    local package_json="$project_dir/package.json"
+    local workspace=${2:-}
+    local package_json="$project_dir/${workspace:+$workspace/}package.json"
+    local workspace_flag=""
+    if [ -n "$workspace" ]; then
+        workspace_flag="--workspace=$workspace"
+    fi
 
     # Check if package.json exists
     if [ ! -f "$package_json" ]; then
-        echo "No package.json found in $project_dir"
+        echo "No package.json found in $project_dir/$workspace"
         return
     fi
 
@@ -31,8 +38,8 @@ function bump_restate_sdk_deps() {
             save_flag=--save-dev
         fi
         for dep in $deps; do
-            echo "Installing $dep@^$NEW_VERSION in $project_dir"
-            npm --prefix "$project_dir" install "$save_flag" "$dep@^$NEW_VERSION"
+            echo "Installing $dep@^$NEW_VERSION in $project_dir/$workspace"
+            npm --prefix "$project_dir" install $workspace_flag "$save_flag" "$dep@^$NEW_VERSION"
         done
     done
 }
@@ -40,6 +47,9 @@ function bump_restate_sdk_deps() {
 # agentlib examples
 bump_restate_sdk_deps "$PROJECT_ROOT/agentlib/template"
 bump_restate_sdk_deps "$PROJECT_ROOT/agentlib/examples"
+for workspace in packages/libs/types packages/libs/client packages/libs/core packages/apps/web; do
+    bump_restate_sdk_deps "$PROJECT_ROOT/agentlib/reference-architecture" "$workspace"
+done
 
 # Vercel AI TypeScript examples
 bump_restate_sdk_deps $PROJECT_ROOT/vercel-ai/template

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="256" viewBox="0 0 960 256" role="img" aria-labelledby="title desc">
+<title id="title">Delegating a task to a child agent</title>
+<desc id="desc">The parent's turn calls messageSubAgent, which delegates a task to the child agent and returns at once, so the parent's model keeps working. The child runs the task as a turn of its own and executes two commands. The parent's turn suspends once it has nothing else to do, while the child keeps working. The child's answer resumes the parent's turn.</desc>
+<style>
+:root{--bg:#ffffff;--ink:#0b1230;--muted:#5b6478;--line:#cfd6e2;--box:#f5f8fc;--edge:#d3dae6;--accent:#3258ff;--accent-bg:#eef2ff;--ok:#168767;--bad:#c9425e}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--ink:#e6edf3;--muted:#9198a1;--line:#30363d;--box:#161b22;--edge:#3d444d;--accent:#7b93ff;--accent-bg:#161d3d;--ok:#3fb950;--bad:#f47088}}
+svg{background:var(--bg)}
+text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:15px;fill:var(--ink)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+.name{font-size:16px;font-weight:600}
+.lane{font-size:14px;font-weight:600}
+.note{font-size:13px;fill:var(--muted)}
+.accent{fill:var(--accent)}
+.bad-t{fill:var(--bad)}
+.box{fill:var(--box);stroke:var(--edge);stroke-width:1.5}
+.obj{fill:var(--bg);stroke:var(--edge);stroke-width:1.5}
+.restate{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5}
+.ghost{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5;stroke-dasharray:5 4}
+.track{stroke:var(--line);stroke-width:2}
+.branch{fill:none;stroke:var(--line);stroke-width:2}
+.wait{stroke:var(--accent);stroke-width:2;stroke-dasharray:6 5}
+.flow{fill:none;stroke:var(--muted);stroke-width:1.5}
+.kept{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4}
+.signal{fill:none;stroke:var(--accent);stroke-width:1.75}
+.dot{fill:var(--accent)}
+.ok{fill:none;stroke:var(--ok);stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+.bad{fill:none;stroke:var(--bad);stroke-width:2.25;stroke-linecap:round}
+.read{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5}
+.write{fill:var(--accent);stroke:var(--accent);stroke-width:1.5}
+.on-accent{fill:var(--bg)}
+.head-accent{fill:var(--accent)}
+.head-muted{fill:var(--muted)}
+</style>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path class="head-accent" d="M0,1 L9,5 L0,9 z"/></marker>
+  <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path class="head-muted" d="M0,1 L9,5 L0,9 z"/></marker>
+</defs>
+<text class="lane" x="24" y="77">Parent agent</text>
+<text class="lane" x="24" y="205">Child agent</text>
+<line class="track" x1="160" y1="72" x2="928" y2="72"/>
+<rect class="box" x="160" y="52" width="76" height="40" rx="8"/>
+<text x="198" y="77" text-anchor="middle">model</text>
+<rect class="box" x="252" y="52" width="160" height="40" rx="8"/>
+<text class="mono" x="332" y="77" text-anchor="middle">messageSubAgent</text>
+<rect class="box" x="428" y="52" width="76" height="40" rx="8"/>
+<text x="466" y="77" text-anchor="middle">model</text>
+<rect class="box" x="520" y="52" width="130" height="40" rx="8"/>
+<text class="mono" x="534" y="77">webSearch</text>
+<path class="ok" d="M626,72 L630,76 L638,67"/>
+<line class="wait" x1="652" y1="72" x2="850" y2="72"/>
+<rect class="obj" x="703" y="59" width="96" height="26" rx="13"/>
+<text class="note accent" x="751" y="77" text-anchor="middle">suspended</text>
+<rect class="box" x="852" y="52" width="76" height="40" rx="8"/>
+<text x="890" y="77" text-anchor="middle">model</text>
+<path class="signal" d="M332,92 L332,178" marker-end="url(#arrow)"/>
+<text class="note accent" x="342" y="140">delegate</text>
+<line class="track" x1="294" y1="200" x2="854" y2="200"/>
+<rect class="box" x="294" y="180" width="76" height="40" rx="8"/>
+<text x="332" y="205" text-anchor="middle">model</text>
+<rect class="box" x="386" y="180" width="180" height="40" rx="8"/>
+<text class="mono" x="400" y="205">executeCommand</text>
+<path class="ok" d="M542,200 L546,204 L554,195"/>
+<rect class="box" x="582" y="180" width="180" height="40" rx="8"/>
+<text class="mono" x="596" y="205">executeCommand</text>
+<path class="ok" d="M738,200 L742,204 L750,195"/>
+<rect class="box" x="778" y="180" width="76" height="40" rx="8"/>
+<text x="816" y="205" text-anchor="middle">model</text>
+<path class="signal" d="M816,180 L816,136 L890,136 L890,94" marker-end="url(#arrow)"/>
+<text class="note accent" x="853" y="129" text-anchor="middle">answer</text>
+</svg>

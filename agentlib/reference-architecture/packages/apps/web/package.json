@@ -1,0 +1,31 @@
+{
+  "name": "@restate-agents/web",
+  "version": "0.0.1",
+  "description": "Demonstration-only Next.js UI and UI proxy for the Restate agent reference implementation.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --import tsx --test test/*.test.mjs",
+    "build": "next build",
+    "dev": "next dev --hostname 127.0.0.1",
+    "start": "next start --hostname 127.0.0.1"
+  },
+  "dependencies": {
+    "@fontsource-variable/source-sans-3": "^5.3.0",
+    "@restate-agents/client": "*",
+    "@restate-agents/types": "*",
+    "@shadcn/react": "^0.2.1",
+    "lucide-react": "^1.28.0",
+    "next": "^16.2.12",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "tsx": "^4.19.2",
+    "typescript": "^7.0.2"
+  }
+}

@@ -44,6 +44,7 @@ create_release_zip python-restate-only/examples python-restate-agent-examples
 # agentlib examples
 create_release_zip agentlib/template typescript-agentlib-template
 create_release_zip agentlib/examples typescript-agentlib-examples
+create_release_zip agentlib/reference-architecture typescript-agentlib-reference-architecture
 
 # Vercel AI examples
 create_release_zip vercel-ai/template typescript-vercel-ai-template

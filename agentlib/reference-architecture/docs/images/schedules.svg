@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="276" viewBox="0 0 960 276" role="img" aria-labelledby="title desc">
+<title id="title">A schedule as delayed Restate calls</title>
+<desc id="desc">createSchedule sends a delayed call to the Agent's fire handler. On Monday the call fires: the controller sends the next delayed call and starts a turn. On Tuesday the next call comes due while the service is down; Restate retries it and delivers it once the service is back, and that firing starts a turn too.</desc>
+<style>
+:root{--bg:#ffffff;--ink:#0b1230;--muted:#5b6478;--line:#cfd6e2;--box:#f5f8fc;--edge:#d3dae6;--accent:#3258ff;--accent-bg:#eef2ff;--ok:#168767;--bad:#c9425e}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--ink:#e6edf3;--muted:#9198a1;--line:#30363d;--box:#161b22;--edge:#3d444d;--accent:#7b93ff;--accent-bg:#161d3d;--ok:#3fb950;--bad:#f47088}}
+svg{background:var(--bg)}
+text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:15px;fill:var(--ink)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+.name{font-size:16px;font-weight:600}
+.lane{font-size:14px;font-weight:600}
+.note{font-size:13px;fill:var(--muted)}
+.accent{fill:var(--accent)}
+.bad-t{fill:var(--bad)}
+.box{fill:var(--box);stroke:var(--edge);stroke-width:1.5}
+.obj{fill:var(--bg);stroke:var(--edge);stroke-width:1.5}
+.restate{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5}
+.ghost{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5;stroke-dasharray:5 4}
+.track{stroke:var(--line);stroke-width:2}
+.branch{fill:none;stroke:var(--line);stroke-width:2}
+.wait{stroke:var(--accent);stroke-width:2;stroke-dasharray:6 5}
+.flow{fill:none;stroke:var(--muted);stroke-width:1.5}
+.kept{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4}
+.signal{fill:none;stroke:var(--accent);stroke-width:1.75}
+.dot{fill:var(--accent)}
+.ok{fill:none;stroke:var(--ok);stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+.bad{fill:none;stroke:var(--bad);stroke-width:2.25;stroke-linecap:round}
+.read{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5}
+.write{fill:var(--accent);stroke:var(--accent);stroke-width:1.5}
+.on-accent{fill:var(--bg)}
+.head-accent{fill:var(--accent)}
+.head-muted{fill:var(--muted)}
+</style>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path class="head-accent" d="M0,1 L9,5 L0,9 z"/></marker>
+  <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path class="head-muted" d="M0,1 L9,5 L0,9 z"/></marker>
+</defs>
+<text class="lane" x="24" y="69">Agent</text>
+<text class="lane" x="24" y="155">AgentSession</text>
+<text class="lane" x="24" y="231">Service</text>
+<rect class="box" x="160" y="44" width="150" height="40" rx="8"/>
+<text class="mono" x="235" y="69" text-anchor="middle">createSchedule</text>
+<line class="wait" x1="310" y1="64" x2="440" y2="64"/>
+<rect class="obj" x="323" y="51" width="104" height="26" rx="13"/>
+<text class="note accent" x="375" y="69" text-anchor="middle">delayed call</text>
+<rect class="box" x="440" y="44" width="64" height="40" rx="8"/>
+<text class="mono" x="472" y="69" text-anchor="middle">fire</text>
+<text class="note" x="472" y="34" text-anchor="middle">Mon 08:00</text>
+<line class="wait" x1="504" y1="64" x2="760" y2="64"/>
+<rect class="obj" x="530" y="51" width="104" height="26" rx="13"/>
+<text class="note accent" x="582" y="69" text-anchor="middle">delayed call</text>
+<circle class="dot" cx="668" cy="64" r="4.5"/>
+<text class="note" x="668" y="34" text-anchor="middle">Tue 08:00</text>
+<text class="note accent" x="714" y="94" text-anchor="middle">retried</text>
+<rect class="box" x="760" y="44" width="64" height="40" rx="8"/>
+<text class="mono" x="792" y="69" text-anchor="middle">fire</text>
+<path class="signal" d="M472,84 L472,128" marker-end="url(#arrow)"/>
+<rect class="box" x="424" y="130" width="96" height="40" rx="8"/>
+<text x="472" y="155" text-anchor="middle">turn</text>
+<path class="signal" d="M792,84 L792,128" marker-end="url(#arrow)"/>
+<rect class="box" x="744" y="130" width="96" height="40" rx="8"/>
+<text x="792" y="155" text-anchor="middle">turn</text>
+<rect class="box" x="160" y="210" width="460" height="32" rx="8"/>
+<text class="note" x="390" y="231" text-anchor="middle">running</text>
+<text class="note bad-t" x="680" y="231" text-anchor="middle">down</text>
+<rect class="box" x="740" y="210" width="196" height="32" rx="8"/>
+<text class="note" x="838" y="231" text-anchor="middle">running</text>
+</svg>

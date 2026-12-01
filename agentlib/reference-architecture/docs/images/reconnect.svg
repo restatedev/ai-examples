@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="290" viewBox="0 0 960 290" role="img" aria-labelledby="title desc">
+<title id="title">Following a turn across a dropped connection</title>
+<desc id="desc">The client reads the history, then calls watch, which waits in Restate for a new notification revision. The connection drops, and the client retries watch with the same idempotency key, which attaches to the call still waiting in Restate. When the turn saves new messages, AgentSession publishes a new revision, the waiting watch returns, and the client reads the history from its last message index.</desc>
+<style>
+:root{--bg:#ffffff;--ink:#0b1230;--muted:#5b6478;--line:#cfd6e2;--box:#f5f8fc;--edge:#d3dae6;--accent:#3258ff;--accent-bg:#eef2ff;--ok:#168767;--bad:#c9425e}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--ink:#e6edf3;--muted:#9198a1;--line:#30363d;--box:#161b22;--edge:#3d444d;--accent:#7b93ff;--accent-bg:#161d3d;--ok:#3fb950;--bad:#f47088}}
+svg{background:var(--bg)}
+text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:15px;fill:var(--ink)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+.name{font-size:16px;font-weight:600}
+.lane{font-size:14px;font-weight:600}
+.note{font-size:13px;fill:var(--muted)}
+.accent{fill:var(--accent)}
+.bad-t{fill:var(--bad)}
+.box{fill:var(--box);stroke:var(--edge);stroke-width:1.5}
+.obj{fill:var(--bg);stroke:var(--edge);stroke-width:1.5}
+.restate{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5}
+.ghost{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5;stroke-dasharray:5 4}
+.track{stroke:var(--line);stroke-width:2}
+.branch{fill:none;stroke:var(--line);stroke-width:2}
+.wait{stroke:var(--accent);stroke-width:2;stroke-dasharray:6 5}
+.flow{fill:none;stroke:var(--muted);stroke-width:1.5}
+.kept{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4}
+.signal{fill:none;stroke:var(--accent);stroke-width:1.75}
+.dot{fill:var(--accent)}
+.ok{fill:none;stroke:var(--ok);stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+.bad{fill:none;stroke:var(--bad);stroke-width:2.25;stroke-linecap:round}
+.read{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5}
+.write{fill:var(--accent);stroke:var(--accent);stroke-width:1.5}
+.on-accent{fill:var(--bg)}
+.head-accent{fill:var(--accent)}
+.head-muted{fill:var(--muted)}
+</style>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path class="head-accent" d="M0,1 L9,5 L0,9 z"/></marker>
+  <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path class="head-muted" d="M0,1 L9,5 L0,9 z"/></marker>
+</defs>
+<text class="lane" x="24" y="65">Client</text>
+<text class="lane" x="24" y="155">Agent</text>
+<text class="lane" x="24" y="245">AgentSession</text>
+<line class="track" x1="160" y1="60" x2="360" y2="60"/>
+<line class="track" x1="712" y1="60" x2="824" y2="60"/>
+<rect class="box" x="160" y="40" width="96" height="40" rx="8"/>
+<text class="mono" x="208" y="65" text-anchor="middle">history</text>
+<rect class="box" x="272" y="40" width="88" height="40" rx="8"/>
+<text class="mono" x="286" y="65">watch</text>
+<path class="bad" d="M337,55 L347,65 M347,55 L337,65"/>
+<text class="note bad-t" x="372" y="65">connection lost</text>
+<rect class="box" x="480" y="40" width="232" height="40" rx="8"/>
+<text class="mono" x="494" y="65">watch</text>
+<path class="ok" d="M688,60 L692,64 L700,55"/>
+<rect class="box" x="728" y="40" width="96" height="40" rx="8"/>
+<text class="mono" x="776" y="65" text-anchor="middle">history</text>
+<path class="signal" d="M316,80 L316,144" marker-end="url(#arrow)"/>
+<line class="wait" x1="316" y1="150" x2="696" y2="150"/>
+<rect class="obj" x="352" y="137" width="104" height="26" rx="13"/>
+<text class="note accent" x="404" y="155" text-anchor="middle">waiting</text>
+<path class="signal" d="M528,80 L528,144" marker-end="url(#arrow)"/>
+<text class="note accent" x="538" y="112">same idempotency key</text>
+<circle class="dot" cx="696" cy="150" r="4.5"/>
+<path class="signal" d="M696,144 L696,82" marker-end="url(#arrow)"/>
+<text class="note accent" x="706" y="112">new revision</text>
+<line class="track" x1="160" y1="240" x2="696" y2="240"/>
+<rect class="box" x="160" y="220" width="76" height="40" rx="8"/>
+<text x="198" y="245" text-anchor="middle">model</text>
+<rect class="box" x="252" y="220" width="352" height="40" rx="8"/>
+<text class="mono" x="266" y="245">executeCommand</text>
+<path class="ok" d="M580,240 L584,244 L592,235"/>
+<rect class="box" x="620" y="220" width="76" height="40" rx="8"/>
+<text x="658" y="245" text-anchor="middle">model</text>
+<path class="signal" d="M658,220 L658,196 L696,196 L696,158" marker-end="url(#arrow)"/>
+<text class="note accent" x="666" y="214">publish</text>
+</svg>

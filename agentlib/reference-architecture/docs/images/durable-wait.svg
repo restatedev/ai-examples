@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="272" viewBox="0 0 960 272" role="img" aria-labelledby="title desc">
+<title id="title">Waiting durably for approval</title>
+<desc id="desc">On Monday the turn waits for a person to approve a deploy. The turn suspends and no process runs it, while version v2 of the service is deployed. When the approval arrives on Tuesday, the turn resumes on v1, the deployment that started it, and runs the deploy.</desc>
+<style>
+:root{--bg:#ffffff;--ink:#0b1230;--muted:#5b6478;--line:#cfd6e2;--box:#f5f8fc;--edge:#d3dae6;--accent:#3258ff;--accent-bg:#eef2ff;--ok:#168767;--bad:#c9425e}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--ink:#e6edf3;--muted:#9198a1;--line:#30363d;--box:#161b22;--edge:#3d444d;--accent:#7b93ff;--accent-bg:#161d3d;--ok:#3fb950;--bad:#f47088}}
+svg{background:var(--bg)}
+text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:15px;fill:var(--ink)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+.name{font-size:16px;font-weight:600}
+.lane{font-size:14px;font-weight:600}
+.note{font-size:13px;fill:var(--muted)}
+.accent{fill:var(--accent)}
+.bad-t{fill:var(--bad)}
+.box{fill:var(--box);stroke:var(--edge);stroke-width:1.5}
+.obj{fill:var(--bg);stroke:var(--edge);stroke-width:1.5}
+.restate{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5}
+.ghost{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5;stroke-dasharray:5 4}
+.track{stroke:var(--line);stroke-width:2}
+.branch{fill:none;stroke:var(--line);stroke-width:2}
+.wait{stroke:var(--accent);stroke-width:2;stroke-dasharray:6 5}
+.flow{fill:none;stroke:var(--muted);stroke-width:1.5}
+.kept{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4}
+.signal{fill:none;stroke:var(--accent);stroke-width:1.75}
+.dot{fill:var(--accent)}
+.ok{fill:none;stroke:var(--ok);stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+.bad{fill:none;stroke:var(--bad);stroke-width:2.25;stroke-linecap:round}
+.read{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5}
+.write{fill:var(--accent);stroke:var(--accent);stroke-width:1.5}
+.on-accent{fill:var(--bg)}
+.head-accent{fill:var(--accent)}
+.head-muted{fill:var(--muted)}
+</style>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path class="head-accent" d="M0,1 L9,5 L0,9 z"/></marker>
+  <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path class="head-muted" d="M0,1 L9,5 L0,9 z"/></marker>
+</defs>
+<text class="lane" x="24" y="59">Agent</text>
+<text class="lane" x="24" y="147">AgentSession</text>
+<text class="lane" x="24" y="229">Service</text>
+<rect class="box" x="624" y="39" width="80" height="30" rx="15"/>
+<text class="mono" x="664" y="59" text-anchor="middle">approve</text>
+<text class="note" x="714" y="59">Tue 09:14</text>
+<path class="signal" d="M664,69 L664,120" marker-end="url(#arrow)"/>
+<line class="track" x1="160" y1="142" x2="842" y2="142"/>
+<rect class="box" x="160" y="122" width="76" height="40" rx="8"/>
+<text x="198" y="147" text-anchor="middle">model</text>
+<line class="wait" x1="240" y1="142" x2="636" y2="142"/>
+<rect class="obj" x="370" y="129" width="136" height="26" rx="13"/>
+<text class="note accent" x="438" y="147" text-anchor="middle">suspended</text>
+<text class="note" x="240" y="180">Mon 16:02</text>
+<rect class="box" x="640" y="122" width="110" height="40" rx="8"/>
+<text class="mono" x="654" y="147">deploy</text>
+<path class="ok" d="M726,142 L730,146 L738,137"/>
+<rect class="box" x="766" y="122" width="76" height="40" rx="8"/>
+<text x="804" y="147" text-anchor="middle">model</text>
+<rect class="box" x="160" y="208" width="76" height="32" rx="8"/>
+<text class="mono" x="198" y="229" text-anchor="middle">v1</text>
+<text class="note" x="340" y="229" text-anchor="middle">no process</text>
+<line class="flow" x1="520" y1="210" x2="520" y2="238"/>
+<text class="note" x="530" y="229">v2 deployed</text>
+<rect class="box" x="640" y="208" width="202" height="32" rx="8"/>
+<text class="mono" x="741" y="229" text-anchor="middle">v1</text>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="232" viewBox="0 0 960 232" role="img" aria-labelledby="title desc">
+<title id="title">Two Virtual Objects per agent</title>
+<desc id="desc">A client sends messages through Restate to the Agent object. Agent starts and signals turns in the AgentSession object with the same agent ID, and AgentSession reports when a turn ends. AgentSession calls models and tools.</desc>
+<style>
+:root{--bg:#ffffff;--ink:#0b1230;--muted:#5b6478;--line:#cfd6e2;--box:#f5f8fc;--edge:#d3dae6;--accent:#3258ff;--accent-bg:#eef2ff;--ok:#168767;--bad:#c9425e}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--ink:#e6edf3;--muted:#9198a1;--line:#30363d;--box:#161b22;--edge:#3d444d;--accent:#7b93ff;--accent-bg:#161d3d;--ok:#3fb950;--bad:#f47088}}
+svg{background:var(--bg)}
+text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:15px;fill:var(--ink)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+.name{font-size:16px;font-weight:600}
+.lane{font-size:14px;font-weight:600}
+.note{font-size:13px;fill:var(--muted)}
+.accent{fill:var(--accent)}
+.bad-t{fill:var(--bad)}
+.box{fill:var(--box);stroke:var(--edge);stroke-width:1.5}
+.obj{fill:var(--bg);stroke:var(--edge);stroke-width:1.5}
+.restate{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5}
+.ghost{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5;stroke-dasharray:5 4}
+.track{stroke:var(--line);stroke-width:2}
+.branch{fill:none;stroke:var(--line);stroke-width:2}
+.wait{stroke:var(--accent);stroke-width:2;stroke-dasharray:6 5}
+.flow{fill:none;stroke:var(--muted);stroke-width:1.5}
+.kept{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4}
+.signal{fill:none;stroke:var(--accent);stroke-width:1.75}
+.dot{fill:var(--accent)}
+.ok{fill:none;stroke:var(--ok);stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+.bad{fill:none;stroke:var(--bad);stroke-width:2.25;stroke-linecap:round}
+.read{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5}
+.write{fill:var(--accent);stroke:var(--accent);stroke-width:1.5}
+.on-accent{fill:var(--bg)}
+.head-accent{fill:var(--accent)}
+.head-muted{fill:var(--muted)}
+</style>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path class="head-accent" d="M0,1 L9,5 L0,9 z"/></marker>
+  <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path class="head-muted" d="M0,1 L9,5 L0,9 z"/></marker>
+</defs>
+<rect class="box" x="24" y="84" width="120" height="64" rx="8"/>
+<text class="name" x="84" y="112" text-anchor="middle">Client</text>
+<text class="note" x="84" y="134" text-anchor="middle">UI or API</text>
+<rect class="restate" x="208" y="20" width="500" height="192" rx="12"/>
+<text class="lane accent" x="228" y="46">Restate</text>
+<rect class="obj" x="232" y="68" width="176" height="112" rx="8"/>
+<text class="name" x="320" y="102" text-anchor="middle">Agent</text>
+<text class="mono note" x="320" y="126" text-anchor="middle">agent-123</text>
+<text class="note" x="320" y="152" text-anchor="middle">controller</text>
+<rect class="obj" x="508" y="68" width="176" height="112" rx="8"/>
+<text class="name" x="596" y="102" text-anchor="middle">AgentSession</text>
+<text class="mono note" x="596" y="126" text-anchor="middle">agent-123</text>
+<text class="note" x="596" y="152" text-anchor="middle">conversation, turn</text>
+<path class="signal" d="M144,116 L230,116" marker-end="url(#arrow)"/>
+<text class="note" x="176" y="106" text-anchor="middle">message</text>
+<path class="signal" d="M408,104 L506,104" marker-end="url(#arrow)"/>
+<text class="note" x="458" y="94" text-anchor="middle">start, signal</text>
+<path class="signal" d="M508,148 L410,148" marker-end="url(#arrow)"/>
+<text class="note" x="458" y="168" text-anchor="middle">turn ended</text>
+<rect class="box" x="760" y="76" width="176" height="40" rx="8"/>
+<text class="name" x="848" y="101" text-anchor="middle">Models</text>
+<rect class="box" x="760" y="132" width="176" height="40" rx="8"/>
+<text class="name" x="848" y="157" text-anchor="middle">Tools</text>
+<path class="flow" d="M684,96 L758,96" marker-end="url(#arrow-muted)"/>
+<path class="flow" d="M684,152 L758,152" marker-end="url(#arrow-muted)"/>
+</svg>

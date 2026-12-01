@@ -1,0 +1,26 @@
+{
+  "name": "@restate-agents/client",
+  "version": "0.0.1",
+  "description": "Browser-compatible HTTP client for the Restate agent runtime.",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc --noEmitOnError",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@restate-agents/types": "*",
+    "@restatedev/restate-sdk-clients": "^1.18.4"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
