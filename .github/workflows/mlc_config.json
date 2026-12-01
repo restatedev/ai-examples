@@ -1,10 +1,13 @@
 {
   "ignorePatterns": [
     {
-      "pattern": "^https?://localhost([:/?#]|$)"
+      "pattern": "^https?://(localhost|127\\.0\\.0\\.1)([:/?#]|$)"
     },
     {
       "pattern": "^https://slack\\.restate\\.dev"
+    },
+    {
+      "pattern": "^https://docs\\.restate\\.dev/agentlib([/?#]|$)"
     }
   ]
 }
