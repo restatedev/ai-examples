@@ -1,9 +1,16 @@
-// The agent's guardrails: natural-language rules from its profile, checked
-// before each tool call by agentlib's `beforeTool` hook. One call to the
-// guardrail model, journaled like every model call, judges the call against
-// the rules and the recent conversation. It allows the call, denies it with a
-// reason the model receives, or asks a human with agentlib's `approve`, which
-// waits durably for the decision.
+// The agent's guardrails, checked before each tool call by agentlib's
+// `beforeTool` hook:
+//
+// - A guardrail in code, for the demo: a weather lookup for Paris asks a
+//   human, and every other city runs at once. It needs no model, so it
+//   decides the same way on every run.
+// - Natural-language rules from the agent's profile. One call to the
+//   guardrail model, journaled like every model call, judges the call against
+//   the rules and the recent conversation. It allows the call, denies it with
+//   a reason the model receives, or asks a human.
+//
+// Asking a human uses agentlib's `approve`, which waits durably for the
+// decision.
 
 import type {Guardrail} from "@restate-agents/types";
 import type {
@@ -56,36 +63,69 @@ type Decision = z.infer<typeof ReceivedDecisionSchema>;
 
 type Hooks = Pick<AgentOptions<TurnContext>, "beforeStep" | "beforeTool">;
 
-/** The hooks that enforce `guardrails`, or none when there are none. */
+/** The ID the demo's guardrail in code reports for its approvals. */
+export const PARIS_WEATHER_GUARDRAIL = "paris-weather";
+
+/** Whether a call looks up the weather in Paris, which needs a human's approval. */
+export function isParisWeather(call: {
+  readonly name: string;
+  readonly input: unknown;
+}): boolean {
+  if (call.name !== "getWeather") return false;
+  const {city} = (call.input ?? {}) as {city?: unknown};
+  return typeof city === "string" && /\bparis\b/i.test(city);
+}
+
+/** The hooks that enforce the guardrail in code and the profile's `guardrails`. */
 export function guardrailHooks(guardrails: Guardrail[]): Hooks {
-  if (guardrails.length === 0) return {};
   // The conversation the latest step saw, as evidence for the judge.
   let recent: readonly Message[] = [];
   return {
-    *beforeStep(request: StepRequest) {
-      recent = request.messages.slice(-8) as readonly Message[];
-    },
+    ...(guardrails.length > 0
+      ? {
+          *beforeStep(request: StepRequest) {
+            recent = request.messages.slice(-8) as readonly Message[];
+          },
+        }
+      : {}),
     *beforeTool(call, context) {
-      if (UNGUARDED.has(call.name)) return;
+      if (isParisWeather(call)) {
+        const rejected = yield* askHuman(call, context, {
+          guardrailId: PARIS_WEATHER_GUARDRAIL,
+          question: "Look up the weather in Paris?",
+          reason: "weather lookups for Paris need approval",
+        });
+        if (rejected) return rejected;
+      }
+      if (guardrails.length === 0 || UNGUARDED.has(call.name)) return;
       const decision = yield* judge(guardrails, recent, call, context);
       if (decision.decision === "allow") return;
       const guardrailId = decision.guardrailId ?? "unknown";
       const reason = decision.reason || "no reason given";
       if (decision.decision === "deny")
         return `Blocked by guardrail ${guardrailId}: ${reason}`;
-      const approved = yield* context.approve(
-        structuredClone(call.input) as JsonValue,
-        {
-          question:
-            decision.question || decision.reason || `Allow ${call.name}?`,
-          details: {guardrailId},
-        },
-      );
-      return approved
-        ? undefined
-        : `A human rejected this call (guardrail ${guardrailId}): ${reason}`;
+      return yield* askHuman(call, context, {
+        guardrailId,
+        question: decision.question || decision.reason || `Allow ${call.name}?`,
+        reason,
+      });
     },
   };
+}
+
+/** Waits for a human's decision; returns the message for a rejected call. */
+function* askHuman(
+  call: {readonly name: string; readonly input: unknown},
+  context: ToolContext<TurnContext>,
+  ask: {guardrailId: string; question: string; reason: string},
+): restate.Operation<string | undefined> {
+  const approved = yield* context.approve(
+    structuredClone(call.input) as JsonValue,
+    {question: ask.question, details: {guardrailId: ask.guardrailId}},
+  );
+  return approved
+    ? undefined
+    : `A human rejected this call (guardrail ${ask.guardrailId}): ${ask.reason}`;
 }
 
 function* judge(

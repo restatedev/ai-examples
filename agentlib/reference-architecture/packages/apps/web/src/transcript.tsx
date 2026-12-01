@@ -13,9 +13,8 @@ import {
   Wrench,
   X,
 } from "lucide-react";
-import {useMemo, useState} from "react";
+import {useState} from "react";
 
-import type {IndexedMessage} from "./agent-client";
 import {Bubble, BubbleContent} from "./components/ui/bubble";
 import {Marker, MarkerContent, MarkerIcon} from "./components/ui/marker";
 import {
@@ -34,12 +33,12 @@ import {
   MessageScrollerViewport,
 } from "./components/ui/message-scroller";
 import {renderMarkdown} from "./markdown";
+import type {Outgoing} from "./outbox";
 import {
   type CallRow,
   type CallStatus,
   describeInput,
   type TranscriptRow,
-  transcriptRows,
 } from "./transcript-entries";
 
 function Badge({children, tone}: {children: string; tone?: string}) {
@@ -82,12 +81,25 @@ function UserMessage({
         </Bubble>
         {badge && (
           <MessageFooter>
-            <Badge tone={badge === "steer" ? "steer" : "queued"}>{badge}</Badge>
+            <Badge tone={badgeTone(badge)}>{badge}</Badge>
           </MessageFooter>
         )}
       </MessageContent>
     </Message>
   );
+}
+
+function badgeTone(badge: string) {
+  if (badge === "steer") return "steer";
+  if (badge === "sending") return undefined;
+  return "queued";
+}
+
+/** The badge of a message the history doesn't show yet. */
+function outgoingBadge({state, mode}: Outgoing) {
+  if (state === "sending") return "sending";
+  if (state === "queued") return "queued";
+  return mode === "steer" ? "steer" : undefined;
 }
 
 function AnswerMessage({
@@ -314,18 +326,15 @@ function rowId(row: TranscriptRow) {
 }
 
 export function Transcript({
-  messages,
-  turns,
+  rows,
+  pending,
   busy,
 }: {
-  messages: IndexedMessage[];
-  turns: TurnRecord[];
+  rows: TranscriptRow[];
+  /** Messages the user sent that the history doesn't show yet. */
+  pending: Outgoing[];
   busy: boolean;
 }) {
-  const rows = useMemo(
-    () => transcriptRows(messages, turns),
-    [messages, turns],
-  );
   return (
     <MessageScrollerProvider
       autoScroll
@@ -335,7 +344,7 @@ export function Transcript({
       <MessageScroller>
         <MessageScrollerViewport>
           <MessageScrollerContent aria-busy={busy}>
-            {rows.length === 0 && (
+            {rows.length === 0 && pending.length === 0 && (
               <div className="empty-conversation">
                 <div className="empty-orbit">
                   <Sparkles />
@@ -355,6 +364,18 @@ export function Transcript({
                 scrollAnchor={row.kind === "user" || row.kind === "steer"}
               >
                 <Row row={row} />
+              </MessageScrollerItem>
+            ))}
+            {pending.map((outgoing) => (
+              <MessageScrollerItem
+                key={`outgoing-${outgoing.id}`}
+                messageId={`outgoing-${outgoing.id}`}
+                scrollAnchor
+              >
+                <UserMessage
+                  text={outgoing.text}
+                  badge={outgoingBadge(outgoing)}
+                />
               </MessageScrollerItem>
             ))}
           </MessageScrollerContent>

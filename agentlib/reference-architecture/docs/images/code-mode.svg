@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="310" viewBox="0 0 960 310" role="img" aria-labelledby="title desc">
+<title id="title">Replaying a code-mode program</title>
+<desc id="desc">The model calls run_program with a JavaScript program that calls getWeather twice and then executeCommand. Each tool call is recorded in the journal. The process crashes during executeCommand. After the restart, the program runs again: both getWeather results come from the journal, executeCommand runs again, and the program's result goes to the model.</desc>
+<style>
+:root{--bg:#ffffff;--ink:#0b1230;--muted:#5b6478;--line:#cfd6e2;--box:#f5f8fc;--edge:#d3dae6;--accent:#3258ff;--accent-bg:#eef2ff;--ok:#168767;--bad:#c9425e}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--ink:#e6edf3;--muted:#9198a1;--line:#30363d;--box:#161b22;--edge:#3d444d;--accent:#7b93ff;--accent-bg:#161d3d;--ok:#3fb950;--bad:#f47088}}
+svg{background:var(--bg)}
+text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:15px;fill:var(--ink)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+.name{font-size:16px;font-weight:600}
+.lane{font-size:14px;font-weight:600}
+.note{font-size:13px;fill:var(--muted)}
+.accent{fill:var(--accent)}
+.bad-t{fill:var(--bad)}
+.box{fill:var(--box);stroke:var(--edge);stroke-width:1.5}
+.obj{fill:var(--bg);stroke:var(--edge);stroke-width:1.5}
+.restate{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5}
+.ghost{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5;stroke-dasharray:5 4}
+.track{stroke:var(--line);stroke-width:2}
+.branch{fill:none;stroke:var(--line);stroke-width:2}
+.wait{stroke:var(--accent);stroke-width:2;stroke-dasharray:6 5}
+.flow{fill:none;stroke:var(--muted);stroke-width:1.5}
+.kept{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4}
+.signal{fill:none;stroke:var(--accent);stroke-width:1.75}
+.dot{fill:var(--accent)}
+.ok{fill:none;stroke:var(--ok);stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+.bad{fill:none;stroke:var(--bad);stroke-width:2.25;stroke-linecap:round}
+.read{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5}
+.write{fill:var(--accent);stroke:var(--accent);stroke-width:1.5}
+.on-accent{fill:var(--bg)}
+.head-accent{fill:var(--accent)}
+.head-muted{fill:var(--muted)}
+</style>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path class="head-accent" d="M0,1 L9,5 L0,9 z"/></marker>
+  <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path class="head-muted" d="M0,1 L9,5 L0,9 z"/></marker>
+</defs>
+<text class="lane" x="24" y="113">First attempt</text>
+<text class="lane accent" x="24" y="171">Journal</text>
+<text class="lane" x="24" y="253">After restart</text>
+<line class="track" x1="160" y1="108" x2="252" y2="108"/>
+<rect class="box" x="160" y="88" width="76" height="40" rx="8"/>
+<text x="198" y="113" text-anchor="middle">model</text>
+<rect class="obj" x="252" y="48" width="516" height="96" rx="10"/>
+<text class="mono" x="600" y="70" text-anchor="end">run_program</text>
+<text class="note" x="752" y="70" text-anchor="end">JavaScript in QuickJS</text>
+<rect class="box" x="268" y="88" width="136" height="40" rx="8"/>
+<text class="mono" x="282" y="113">getWeather</text>
+<path class="ok" d="M380,108 L384,112 L392,103"/>
+<rect class="box" x="420" y="88" width="136" height="40" rx="8"/>
+<text class="mono" x="434" y="113">getWeather</text>
+<path class="ok" d="M532,108 L536,112 L544,103"/>
+<rect class="box" x="572" y="88" width="180" height="40" rx="8"/>
+<text class="mono" x="586" y="113">executeCommand</text>
+<path class="bad" d="M729,103 L739,113 M739,103 L729,113"/>
+<text class="note bad-t" x="784" y="113">crash</text>
+<line class="track" x1="160" y1="248" x2="860" y2="248"/>
+<rect class="obj" x="252" y="188" width="516" height="96" rx="10"/>
+<text class="mono" x="600" y="210" text-anchor="end">run_program</text>
+<text class="note" x="752" y="210" text-anchor="end">JavaScript in QuickJS</text>
+<line class="signal" x1="198" y1="166" x2="488" y2="166"/>
+<path class="signal" d="M198,128 L198,226" marker-end="url(#arrow)"/>
+<circle class="dot" cx="198" cy="166" r="4.5"/>
+<path class="signal" d="M336,128 L336,226" marker-end="url(#arrow)"/>
+<circle class="dot" cx="336" cy="166" r="4.5"/>
+<path class="signal" d="M488,128 L488,226" marker-end="url(#arrow)"/>
+<circle class="dot" cx="488" cy="166" r="4.5"/>
+<rect class="ghost" x="160" y="228" width="76" height="40" rx="8"/>
+<text class="accent" x="198" y="253" text-anchor="middle">model</text>
+<rect class="ghost" x="268" y="228" width="136" height="40" rx="8"/>
+<text class="mono accent" x="336" y="253" text-anchor="middle">getWeather</text>
+<rect class="ghost" x="420" y="228" width="136" height="40" rx="8"/>
+<text class="mono accent" x="488" y="253" text-anchor="middle">getWeather</text>
+<rect class="box" x="572" y="228" width="180" height="40" rx="8"/>
+<text class="mono" x="586" y="253">executeCommand</text>
+<path class="ok" d="M728,248 L732,252 L740,243"/>
+<rect class="box" x="784" y="228" width="76" height="40" rx="8"/>
+<text x="822" y="253" text-anchor="middle">model</text>
+</svg>

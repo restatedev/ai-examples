@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="236" viewBox="0 0 960 236" role="img" aria-labelledby="title desc">
+<title id="title">Steering and interrupting a turn</title>
+<desc id="desc">The controller starts a turn. A steering message arrives while webSearch runs; webSearch finishes, and the message is added to the next model call. An interrupt cancels the second webSearch, and the model summarizes what the turn completed.</desc>
+<style>
+:root{--bg:#ffffff;--ink:#0b1230;--muted:#5b6478;--line:#cfd6e2;--box:#f5f8fc;--edge:#d3dae6;--accent:#3258ff;--accent-bg:#eef2ff;--ok:#168767;--bad:#c9425e}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--ink:#e6edf3;--muted:#9198a1;--line:#30363d;--box:#161b22;--edge:#3d444d;--accent:#7b93ff;--accent-bg:#161d3d;--ok:#3fb950;--bad:#f47088}}
+svg{background:var(--bg)}
+text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:15px;fill:var(--ink)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+.name{font-size:16px;font-weight:600}
+.lane{font-size:14px;font-weight:600}
+.note{font-size:13px;fill:var(--muted)}
+.accent{fill:var(--accent)}
+.bad-t{fill:var(--bad)}
+.box{fill:var(--box);stroke:var(--edge);stroke-width:1.5}
+.obj{fill:var(--bg);stroke:var(--edge);stroke-width:1.5}
+.restate{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5}
+.ghost{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5;stroke-dasharray:5 4}
+.track{stroke:var(--line);stroke-width:2}
+.branch{fill:none;stroke:var(--line);stroke-width:2}
+.wait{stroke:var(--accent);stroke-width:2;stroke-dasharray:6 5}
+.flow{fill:none;stroke:var(--muted);stroke-width:1.5}
+.kept{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4}
+.signal{fill:none;stroke:var(--accent);stroke-width:1.75}
+.dot{fill:var(--accent)}
+.ok{fill:none;stroke:var(--ok);stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+.bad{fill:none;stroke:var(--bad);stroke-width:2.25;stroke-linecap:round}
+.read{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5}
+.write{fill:var(--accent);stroke:var(--accent);stroke-width:1.5}
+.on-accent{fill:var(--bg)}
+.head-accent{fill:var(--accent)}
+.head-muted{fill:var(--muted)}
+</style>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path class="head-accent" d="M0,1 L9,5 L0,9 z"/></marker>
+  <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path class="head-muted" d="M0,1 L9,5 L0,9 z"/></marker>
+</defs>
+<text class="lane" x="24" y="69">Agent</text>
+<text class="lane" x="24" y="181">AgentSession</text>
+<line class="track" x1="160" y1="176" x2="862" y2="176"/>
+<rect class="box" x="160" y="49" width="52" height="30" rx="15"/>
+<text class="mono" x="186" y="69" text-anchor="middle">ask</text>
+<text class="note" x="222" y="69">“Plan a Berlin trip”</text>
+<path class="signal" d="M186,79 L186,154" marker-end="url(#arrow)"/>
+<rect class="box" x="372" y="49" width="64" height="30" rx="15"/>
+<text class="mono" x="404" y="69" text-anchor="middle">steer</text>
+<text class="note" x="446" y="69">“Only direct flights”</text>
+<path class="signal" d="M404,79 L404,128 L548,128 L548,154" marker-end="url(#arrow)"/>
+<text class="note accent" x="476" y="121" text-anchor="middle">next model call</text>
+<rect class="box" x="690" y="49" width="92" height="30" rx="15"/>
+<text class="mono" x="736" y="69" text-anchor="middle">interrupt</text>
+<path class="signal" d="M736,79 L736,154" marker-end="url(#arrow)"/>
+<rect class="box" x="160" y="156" width="76" height="40" rx="8"/>
+<text x="198" y="181" text-anchor="middle">model</text>
+<rect class="box" x="252" y="156" width="250" height="40" rx="8"/>
+<text class="mono" x="266" y="181">webSearch</text>
+<path class="ok" d="M478,176 L482,180 L490,171"/>
+<rect class="box" x="518" y="156" width="76" height="40" rx="8"/>
+<text x="556" y="181" text-anchor="middle">model</text>
+<rect class="box" x="610" y="156" width="140" height="40" rx="8"/>
+<text class="mono" x="624" y="181">webSearch</text>
+<path class="bad" d="M727,171 L737,181 M737,171 L727,181"/>
+<rect class="box" x="766" y="156" width="96" height="40" rx="8"/>
+<text x="814" y="181" text-anchor="middle">summary</text>
+</svg>

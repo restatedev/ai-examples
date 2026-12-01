@@ -117,6 +117,8 @@ export function useAgent(agentId: string, notify: Notify) {
   return {
     client,
     messages: snapshot?.history.messages ?? [],
+    /** The index the next history message gets. */
+    nextIndex: snapshot?.history.next ?? 0,
     turns: snapshot?.history.turns ?? [],
     activity: snapshot?.activity,
     profile: snapshot?.profile,

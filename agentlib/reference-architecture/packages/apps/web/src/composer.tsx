@@ -16,6 +16,7 @@ import {
 
 import type {UiAgentClient} from "./agent-client";
 import {errorMessage, type Notify, runAction, shortTurn} from "./format";
+import type {Outbox} from "./outbox";
 
 const MODES = ["ask", "steer", "interrupt"] as const;
 type Mode = (typeof MODES)[number];
@@ -55,30 +56,40 @@ type Send = (
   mode: Mode,
   message: string,
   replacement?: string,
+  /** The message's ID in the outbox, for an ask or a steer. */
+  shown?: string,
 ) => Promise<void>;
 
 /**
  * Delivers one composer message in the chosen mode and reports the outcome.
- * Failures are reported and rethrown, so the composer keeps the draft.
+ * Failures are reported and rethrown, so the composer restores the draft.
  */
 function useSend(
   client: UiAgentClient,
   notify: Notify,
   onTurnStarted: (turnId: string) => void,
+  outbox: Outbox,
 ): Send {
-  async function ask(message: string) {
+  async function ask(message: string, shown?: string) {
     const result = await client.ask(message);
     if (result.decision === "start") {
+      if (shown) outbox.update(shown, {state: "accepted"});
       onTurnStarted(result.turnId);
       notify(`Turn started: ${shortTurn(result.turnId)}`);
       return;
     }
+    if (shown) outbox.update(shown, {state: "queued"});
     notify(`Queued as message ${result.position} behind the running turn`);
   }
 
-  async function steer(message: string) {
+  async function steer(message: string, shown?: string) {
     const accepted = await client.steer(message);
     // Without a running turn, the agent handles the message as a new ask.
+    if (shown)
+      outbox.update(shown, {
+        state: "accepted",
+        ...(accepted ? {} : {mode: "ask"}),
+      });
     notify(
       accepted
         ? "Steering delivered to the active turn"
@@ -100,12 +111,12 @@ function useSend(
     }
   }
 
-  return async (mode, message, replacement) => {
+  return async (mode, message, replacement, shown) => {
     try {
       if (mode === "ask") {
-        await ask(message);
+        await ask(message, shown);
       } else if (mode === "steer") {
-        await steer(message);
+        await steer(message, shown);
       } else {
         await interrupt(message, replacement);
       }
@@ -189,6 +200,7 @@ export function Composer({
   notify,
   busy,
   status,
+  outbox,
   onTurnStarted,
 }: {
   client: UiAgentClient;
@@ -196,6 +208,8 @@ export function Composer({
   busy: boolean;
   /** The turn status, shown beside the mode switcher. */
   status: ReactNode;
+  /** Shows an ask or a steer in the transcript while it is on its way. */
+  outbox: Outbox;
   onTurnStarted: (turnId: string) => void;
 }) {
   const [mode, setMode] = useState<Mode>("ask");
@@ -203,7 +217,7 @@ export function Composer({
   const [replacement, setReplacement] = useState("");
   const [sending, setSending] = useState(false);
   const textarea = useAutoHeight(message);
-  const send = useSend(client, notify, onTurnStarted);
+  const send = useSend(client, notify, onTurnStarted, outbox);
 
   // Interrupt can go without a message, but only while there is a turn.
   const canSend = mode === "interrupt" ? busy : Boolean(message.trim());
@@ -213,15 +227,26 @@ export function Composer({
     if (!outgoing || sending) {
       return;
     }
+    // An ask or a steer shows in the transcript at once, so the draft clears
+    // now. An interrupt reason doesn't show there, so it clears on success.
+    const shown = mode === "interrupt" ? undefined : outbox.add(mode, outgoing);
+    if (shown) {
+      setMessage("");
+    }
     setSending(true);
     try {
-      await send(mode, outgoing, replacement.trim() || undefined);
-      setMessage("");
+      await send(mode, outgoing, replacement.trim() || undefined, shown);
       if (mode === "interrupt") {
+        setMessage("");
         setReplacement("");
       }
     } catch {
-      // useSend already reported the failure; keep the draft for a retry.
+      // useSend already reported the failure; bring the draft back for a
+      // retry, unless the user started typing a new one.
+      if (shown) {
+        outbox.remove(shown);
+        setMessage((current) => current || outgoing);
+      }
     } finally {
       setSending(false);
       textarea.current?.focus();

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="232" viewBox="0 0 960 232" role="img" aria-labelledby="title desc">
+<title id="title">Parallel tool calls with a retry</title>
+<desc id="desc">A model call returns three tool calls that run at the same time. getWeather and webSearch complete and keep their results. readFile fails twice and Restate retries it until it succeeds. All three results go to the next model call.</desc>
+<style>
+:root{--bg:#ffffff;--ink:#0b1230;--muted:#5b6478;--line:#cfd6e2;--box:#f5f8fc;--edge:#d3dae6;--accent:#3258ff;--accent-bg:#eef2ff;--ok:#168767;--bad:#c9425e}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--ink:#e6edf3;--muted:#9198a1;--line:#30363d;--box:#161b22;--edge:#3d444d;--accent:#7b93ff;--accent-bg:#161d3d;--ok:#3fb950;--bad:#f47088}}
+svg{background:var(--bg)}
+text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:15px;fill:var(--ink)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+.name{font-size:16px;font-weight:600}
+.lane{font-size:14px;font-weight:600}
+.note{font-size:13px;fill:var(--muted)}
+.accent{fill:var(--accent)}
+.bad-t{fill:var(--bad)}
+.box{fill:var(--box);stroke:var(--edge);stroke-width:1.5}
+.obj{fill:var(--bg);stroke:var(--edge);stroke-width:1.5}
+.restate{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5}
+.ghost{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5;stroke-dasharray:5 4}
+.track{stroke:var(--line);stroke-width:2}
+.branch{fill:none;stroke:var(--line);stroke-width:2}
+.wait{stroke:var(--accent);stroke-width:2;stroke-dasharray:6 5}
+.flow{fill:none;stroke:var(--muted);stroke-width:1.5}
+.kept{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4}
+.signal{fill:none;stroke:var(--accent);stroke-width:1.75}
+.dot{fill:var(--accent)}
+.ok{fill:none;stroke:var(--ok);stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+.bad{fill:none;stroke:var(--bad);stroke-width:2.25;stroke-linecap:round}
+.read{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5}
+.write{fill:var(--accent);stroke:var(--accent);stroke-width:1.5}
+.on-accent{fill:var(--bg)}
+.head-accent{fill:var(--accent)}
+.head-muted{fill:var(--muted)}
+</style>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path class="head-accent" d="M0,1 L9,5 L0,9 z"/></marker>
+  <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path class="head-muted" d="M0,1 L9,5 L0,9 z"/></marker>
+</defs>
+<text class="lane" x="24" y="121">AgentSession</text>
+<rect class="box" x="160" y="96" width="76" height="40" rx="8"/>
+<text x="198" y="121" text-anchor="middle">model</text>
+<path class="branch" d="M236,116 C268,116 268,48 300,48"/>
+<path class="branch" d="M236,116 C268,116 268,116 300,116"/>
+<path class="branch" d="M236,116 C268,116 268,184 300,184"/>
+<rect class="box" x="300" y="28" width="136" height="40" rx="8"/>
+<text class="mono" x="314" y="53">getWeather</text>
+<path class="ok" d="M412,48 L416,52 L424,43"/>
+<line class="kept" x1="436" y1="48" x2="800" y2="48"/>
+<text class="note" x="618" y="40" text-anchor="middle">result kept</text>
+<rect class="box" x="300" y="96" width="130" height="40" rx="8"/>
+<text class="mono" x="314" y="121">webSearch</text>
+<path class="ok" d="M406,116 L410,120 L418,111"/>
+<line class="kept" x1="430" y1="116" x2="800" y2="116"/>
+<text class="note" x="615" y="108" text-anchor="middle">result kept</text>
+<rect class="box" x="300" y="164" width="120" height="40" rx="8"/>
+<text class="mono" x="314" y="189">readFile</text>
+<path class="bad" d="M397,179 L407,189 M407,179 L397,189"/>
+<path class="signal" d="M420,184 L474,184" marker-end="url(#arrow)"/>
+<text class="note accent" x="447" y="174" text-anchor="middle">retry</text>
+<rect class="box" x="476" y="164" width="40" height="40" rx="8"/>
+<path class="bad" d="M491,179 L501,189 M501,179 L491,189"/>
+<path class="signal" d="M516,184 L570,184" marker-end="url(#arrow)"/>
+<text class="note accent" x="543" y="174" text-anchor="middle">retry</text>
+<rect class="box" x="572" y="164" width="40" height="40" rx="8"/>
+<path class="ok" d="M586,184 L590,188 L598,179"/>
+<line class="kept" x1="612" y1="184" x2="800" y2="184"/>
+<path class="branch" d="M800,48 C826,48 826,116 852,116"/>
+<path class="branch" d="M800,116 C826,116 826,116 852,116"/>
+<path class="branch" d="M800,184 C826,184 826,116 852,116"/>
+<rect class="box" x="852" y="96" width="76" height="40" rx="8"/>
+<text x="890" y="121" text-anchor="middle">model</text>
+</svg>

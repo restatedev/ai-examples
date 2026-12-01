@@ -236,6 +236,22 @@ test("a guardrail asks a human, who rejects", {skip}, async () => {
   assert.equal(page.turns[0].status, "completed");
 });
 
+test("a weather lookup for Paris waits for approval", {skip}, async () => {
+  const a = agent("paris");
+  await a.ask("SCENARIO paris: weather in Paris?");
+  const [approval] = await until(async () => {
+    const list = await a.approvals();
+    return list.length > 0 && list;
+  }, "the approval request");
+  assert.equal(approval.guardrailId, "paris-weather");
+  assert.equal(approval.toolName, "getWeather");
+  assert.deepEqual(approval.input, {city: "Paris"});
+  assert.equal(await a.resolve(approval.approvalId, true), true);
+  const page = await a.idle();
+  assert.equal(page.messages[2].message.result.status, "success");
+  assert.deepEqual(await a.approvals(), []);
+});
+
 test("a memory saved by a tool shows in the profile", {skip}, async () => {
   const a = agent("memory");
   await a.ask("SCENARIO remember: my favorite color is blue");

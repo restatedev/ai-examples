@@ -7,7 +7,7 @@ it. There is no account scheduler or fresh agent per occurrence.
 
 ## Contract
 
-![Animation: a daily schedule fires and starts a turn; one firing comes due while the service is down and is delivered once it is back](images/schedules.svg)
+![createSchedule sends a delayed call to the Agent's fire handler. On Monday the call fires: the controller sends the next delayed call and starts a turn. On Tuesday the next call comes due while the service is down; Restate retries it and delivers it once the service is back, and that firing starts a turn too.](images/schedules.svg)
 
 ```sh
 curl localhost:8080/Agent/demo/createSchedule --json '{

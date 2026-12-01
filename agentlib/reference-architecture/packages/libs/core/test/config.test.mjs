@@ -14,6 +14,7 @@ import {
 import {readMcpServers} from "../src/integrations/mcp.ts";
 import {frontmatter, repositorySkills} from "../src/integrations/skills.ts";
 import {languageModel} from "../src/model/provider.ts";
+import {isParisWeather} from "../src/session/guardrails.ts";
 import {builtinCatalog, grantedBuiltins} from "../src/tools/index.ts";
 
 const config = (overrides = {}) => ({
@@ -201,4 +202,16 @@ test("skills come only from a valid repository and stay inside a skill's folder"
       source.read(skill, path, {signal}),
       /Invalid skill file path/,
     );
+});
+
+test("only a weather lookup for Paris needs approval in code", () => {
+  const weather = (city) => ({name: "getWeather", input: {city}});
+  assert.equal(isParisWeather(weather("Paris")), true);
+  assert.equal(isParisWeather(weather("paris, France")), true);
+  assert.equal(isParisWeather(weather("Berlin")), false);
+  assert.equal(isParisWeather(weather("Parisot")), false);
+  assert.equal(
+    isParisWeather({name: "webSearch", input: {query: "Paris"}}),
+    false,
+  );
 });

@@ -58,12 +58,14 @@ export function respond(body) {
 
   if (
     input.includes("SCENARIO weather") ||
-    input.includes("SCENARIO guarded")
+    input.includes("SCENARIO guarded") ||
+    input.includes("SCENARIO paris")
   ) {
+    const city = input.includes("SCENARIO paris") ? "Paris" : "Berlin";
     if (results.length === 0)
       return {
         content: "Checking the weather.",
-        tool_calls: [call("getWeather", {city: "Berlin"})],
+        tool_calls: [call("getWeather", {city})],
       };
     return {content: `Weather result: ${results[0]}`};
   }

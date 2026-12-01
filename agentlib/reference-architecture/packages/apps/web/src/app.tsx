@@ -1,13 +1,15 @@
 "use client";
 
-import {useEffect} from "react";
+import {useEffect, useMemo} from "react";
 
 import {AgentNavigation} from "./agent-navigation";
 import {ChildControls, Composer} from "./composer";
 import {Inspector} from "./inspector";
+import {useOutbox} from "./outbox";
 import {ConnectionHeader, StatusStrip} from "./status";
 import {Toasts, useToasts} from "./toasts";
 import {Transcript} from "./transcript";
+import {transcriptRows} from "./transcript-entries";
 import {isRunning} from "./turn-state";
 import {useAgent} from "./use-agent";
 
@@ -19,6 +21,11 @@ export function App({initialAgentId}: {initialAgentId: string}) {
   // A sub-agent's profile is set by its parent.
   const readOnly = Boolean(agent.metadata?.parentAgentId);
   const busy = isRunning(agent.activity);
+  const rows = useMemo(
+    () => transcriptRows(agent.messages, agent.turns),
+    [agent.messages, agent.turns],
+  );
+  const {pending, outbox} = useOutbox(rows, agent.nextIndex);
 
   useEffect(() => {
     document.title = `Restate Agent · ${initialAgentId}`;
@@ -41,11 +48,7 @@ export function App({initialAgentId}: {initialAgentId: string}) {
       <main className="workspace" data-readonly={readOnly}>
         <section className="conversation-pane" aria-label="Conversation">
           <div className="transcript-frame">
-            <Transcript
-              messages={agent.messages}
-              turns={agent.turns}
-              busy={busy}
-            />
+            <Transcript rows={rows} pending={pending} busy={busy} />
           </div>
           {readOnly ? (
             <ChildControls
@@ -73,6 +76,7 @@ export function App({initialAgentId}: {initialAgentId: string}) {
                   turns={agent.turns}
                 />
               }
+              outbox={outbox}
               onTurnStarted={() => {}}
             />
           )}

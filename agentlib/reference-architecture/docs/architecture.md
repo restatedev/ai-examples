@@ -110,10 +110,16 @@ calls `context.approve()` all go through agentlib's approval flow: it calls
 forwards the request to the controller, which lists it for the UI.
 `resolveApproval` resolves that signal with `true` or `false`.
 
-Guardrails are natural-language rules in the profile. agentlib's `beforeTool`
-hook ([`session/guardrails.ts`](../packages/libs/core/src/session/guardrails.ts))
-asks the guardrail model about each tool call, with structured output: allow,
-deny with a reason the model receives, or ask a human.
+Guardrails run in agentlib's `beforeTool` hook
+([`session/guardrails.ts`](../packages/libs/core/src/session/guardrails.ts)),
+before each tool call:
+
+- **A guardrail in code**, for the demo: a `getWeather` call for Paris asks a
+  human, with the guardrail ID `paris-weather`. Every other city runs at once.
+  It needs no model, so it decides the same way on every run.
+- **Natural-language rules in the profile.** The hook asks the guardrail
+  model about each tool call, with structured output: allow, deny with a
+  reason the model receives, or ask a human.
 
 ## Sub-agents
 

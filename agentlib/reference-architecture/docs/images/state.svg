@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" aria-labelledby="title desc">
+<title id="title">The AgentSession Virtual Object</title>
+<desc id="desc">Inside Restate, the AgentSession Virtual Object with key agent-123 keeps the conversation in its state: keys of 8 messages and a summary in a key of its own. The exclusive doTurn handler runs one turn at a time: it reads the summary and the newer keys, does not load the summarized ones, and writes a new key. The shared history handler runs alongside it and reads a page of older keys.</desc>
+<style>
+:root{--bg:#ffffff;--ink:#0b1230;--muted:#5b6478;--line:#cfd6e2;--box:#f5f8fc;--edge:#d3dae6;--accent:#3258ff;--accent-bg:#eef2ff;--ok:#168767;--bad:#c9425e}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--ink:#e6edf3;--muted:#9198a1;--line:#30363d;--box:#161b22;--edge:#3d444d;--accent:#7b93ff;--accent-bg:#161d3d;--ok:#3fb950;--bad:#f47088}}
+svg{background:var(--bg)}
+text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:15px;fill:var(--ink)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+.name{font-size:16px;font-weight:600}
+.lane{font-size:14px;font-weight:600}
+.note{font-size:13px;fill:var(--muted)}
+.accent{fill:var(--accent)}
+.bad-t{fill:var(--bad)}
+.box{fill:var(--box);stroke:var(--edge);stroke-width:1.5}
+.obj{fill:var(--bg);stroke:var(--edge);stroke-width:1.5}
+.restate{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5}
+.ghost{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5;stroke-dasharray:5 4}
+.track{stroke:var(--line);stroke-width:2}
+.branch{fill:none;stroke:var(--line);stroke-width:2}
+.wait{stroke:var(--accent);stroke-width:2;stroke-dasharray:6 5}
+.flow{fill:none;stroke:var(--muted);stroke-width:1.5}
+.kept{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4}
+.signal{fill:none;stroke:var(--accent);stroke-width:1.75}
+.dot{fill:var(--accent)}
+.ok{fill:none;stroke:var(--ok);stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+.bad{fill:none;stroke:var(--bad);stroke-width:2.25;stroke-linecap:round}
+.read{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5}
+.write{fill:var(--accent);stroke:var(--accent);stroke-width:1.5}
+.on-accent{fill:var(--bg)}
+.head-accent{fill:var(--accent)}
+.head-muted{fill:var(--muted)}
+</style>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path class="head-accent" d="M0,1 L9,5 L0,9 z"/></marker>
+  <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path class="head-muted" d="M0,1 L9,5 L0,9 z"/></marker>
+</defs>
+<rect class="restate" x="24" y="20" width="912" height="264" rx="12"/>
+<text class="lane accent" x="44" y="46">Restate</text>
+<rect class="obj" x="48" y="64" width="864" height="200" rx="10"/>
+<text class="name" x="68" y="94">AgentSession</text>
+<text class="mono note" x="184" y="94">agent-123</text>
+<text class="note" x="892" y="94" text-anchor="end">one object per agent ID</text>
+<text class="note" x="68" y="145">state</text>
+<rect class="box" x="180" y="122" width="96" height="36" rx="6"/>
+<text class="mono" x="228" y="145" text-anchor="middle">summary</text>
+<rect class="box" x="292" y="122" width="60" height="36" rx="6"/>
+<text class="mono" x="322" y="145" text-anchor="middle">0–7</text>
+<rect class="box" x="360" y="122" width="60" height="36" rx="6"/>
+<text class="mono" x="390" y="145" text-anchor="middle">8–15</text>
+<rect class="box" x="428" y="122" width="60" height="36" rx="6"/>
+<text class="mono" x="458" y="145" text-anchor="middle">16–23</text>
+<rect class="box" x="496" y="122" width="60" height="36" rx="6"/>
+<text class="mono" x="526" y="145" text-anchor="middle">24–31</text>
+<rect class="box" x="564" y="122" width="60" height="36" rx="6"/>
+<text class="mono" x="594" y="145" text-anchor="middle">32–39</text>
+<rect class="box" x="632" y="122" width="60" height="36" rx="6"/>
+<text class="mono" x="662" y="145" text-anchor="middle">40–47</text>
+<rect class="ghost" x="700" y="122" width="60" height="36" rx="6"/>
+<text class="mono accent" x="730" y="145" text-anchor="middle">48–55</text>
+<text class="note" x="776" y="145">8 messages per key</text>
+<text class="mono" x="68" y="193">doTurn</text>
+<text class="note" x="68" y="209">exclusive</text>
+<rect class="read" x="180" y="182" width="96" height="24" rx="6"/>
+<text class="note accent" x="228" y="198.5" text-anchor="middle">read</text>
+<text class="note" x="424" y="199" text-anchor="middle">not loaded</text>
+<rect class="read" x="564" y="182" width="128" height="24" rx="6"/>
+<text class="note accent" x="628" y="198.5" text-anchor="middle">read</text>
+<rect class="write" x="700" y="182" width="60" height="24" rx="6"/>
+<text class="note on-accent" x="730" y="198.5" text-anchor="middle">write</text>
+<text class="mono" x="68" y="239">history</text>
+<text class="note" x="68" y="255">shared</text>
+<rect class="read" x="292" y="228" width="128" height="24" rx="6"/>
+<text class="note accent" x="356" y="244.5" text-anchor="middle">read</text>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="256" viewBox="0 0 960 256" role="img" aria-labelledby="title desc">
+<title id="title">Recovering a turn from its journal</title>
+<desc id="desc">A turn completes a model call, getWeather and webSearch, and each result is recorded in the journal. The process crashes during executeCommand. After the restart, the turn takes the recorded results from the journal, runs executeCommand again, and continues.</desc>
+<style>
+:root{--bg:#ffffff;--ink:#0b1230;--muted:#5b6478;--line:#cfd6e2;--box:#f5f8fc;--edge:#d3dae6;--accent:#3258ff;--accent-bg:#eef2ff;--ok:#168767;--bad:#c9425e}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--ink:#e6edf3;--muted:#9198a1;--line:#30363d;--box:#161b22;--edge:#3d444d;--accent:#7b93ff;--accent-bg:#161d3d;--ok:#3fb950;--bad:#f47088}}
+svg{background:var(--bg)}
+text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:15px;fill:var(--ink)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+.name{font-size:16px;font-weight:600}
+.lane{font-size:14px;font-weight:600}
+.note{font-size:13px;fill:var(--muted)}
+.accent{fill:var(--accent)}
+.bad-t{fill:var(--bad)}
+.box{fill:var(--box);stroke:var(--edge);stroke-width:1.5}
+.obj{fill:var(--bg);stroke:var(--edge);stroke-width:1.5}
+.restate{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5}
+.ghost{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5;stroke-dasharray:5 4}
+.track{stroke:var(--line);stroke-width:2}
+.branch{fill:none;stroke:var(--line);stroke-width:2}
+.wait{stroke:var(--accent);stroke-width:2;stroke-dasharray:6 5}
+.flow{fill:none;stroke:var(--muted);stroke-width:1.5}
+.kept{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4}
+.signal{fill:none;stroke:var(--accent);stroke-width:1.75}
+.dot{fill:var(--accent)}
+.ok{fill:none;stroke:var(--ok);stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+.bad{fill:none;stroke:var(--bad);stroke-width:2.25;stroke-linecap:round}
+.read{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5}
+.write{fill:var(--accent);stroke:var(--accent);stroke-width:1.5}
+.on-accent{fill:var(--bg)}
+.head-accent{fill:var(--accent)}
+.head-muted{fill:var(--muted)}
+</style>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path class="head-accent" d="M0,1 L9,5 L0,9 z"/></marker>
+  <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path class="head-muted" d="M0,1 L9,5 L0,9 z"/></marker>
+</defs>
+<text class="lane" x="24" y="75">First attempt</text>
+<text class="lane accent" x="24" y="133">Journal</text>
+<text class="lane" x="24" y="211">After restart</text>
+<line class="track" x1="160" y1="70" x2="730" y2="70"/>
+<line class="track" x1="160" y1="206" x2="914" y2="206"/>
+<line class="signal" x1="198" y1="128" x2="469" y2="128"/>
+<rect class="box" x="160" y="50" width="76" height="40" rx="8"/>
+<text x="198" y="75" text-anchor="middle">model</text>
+<path class="signal" d="M198,90 L198,184" marker-end="url(#arrow)"/>
+<circle class="dot" cx="198" cy="128" r="4.5"/>
+<rect class="ghost" x="160" y="186" width="76" height="40" rx="8"/>
+<text class="accent" x="198" y="211" text-anchor="middle">model</text>
+<rect class="box" x="252" y="50" width="136" height="40" rx="8"/>
+<text class="mono" x="266" y="75">getWeather</text>
+<path class="ok" d="M364,70 L368,74 L376,65"/>
+<path class="signal" d="M320,90 L320,184" marker-end="url(#arrow)"/>
+<circle class="dot" cx="320" cy="128" r="4.5"/>
+<rect class="ghost" x="252" y="186" width="136" height="40" rx="8"/>
+<text class="mono accent" x="320" y="211" text-anchor="middle">getWeather</text>
+<rect class="box" x="404" y="50" width="130" height="40" rx="8"/>
+<text class="mono" x="418" y="75">webSearch</text>
+<path class="ok" d="M510,70 L514,74 L522,65"/>
+<path class="signal" d="M469,90 L469,184" marker-end="url(#arrow)"/>
+<circle class="dot" cx="469" cy="128" r="4.5"/>
+<rect class="ghost" x="404" y="186" width="130" height="40" rx="8"/>
+<text class="mono accent" x="469" y="211" text-anchor="middle">webSearch</text>
+<rect class="box" x="550" y="50" width="180" height="40" rx="8"/>
+<text class="mono" x="564" y="75">executeCommand</text>
+<path class="bad" d="M707,65 L717,75 M717,65 L707,75"/>
+<text class="note bad-t" x="746" y="75">crash</text>
+<rect class="box" x="550" y="186" width="180" height="40" rx="8"/>
+<text class="mono" x="564" y="211">executeCommand</text>
+<path class="ok" d="M706,206 L710,210 L718,201"/>
+<rect class="box" x="746" y="186" width="76" height="40" rx="8"/>
+<text x="784" y="211" text-anchor="middle">model</text>
+<rect class="box" x="838" y="186" width="76" height="40" rx="8"/>
+<text x="876" y="211" text-anchor="middle">reply</text>
+</svg>
