@@ -44,7 +44,6 @@ Restate integrates with popular Agent SDKs and with all LLM SDKs (only abstracti
 
 | Integration | Quickstart | Template |
 | ------------------------------------ | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| **Agent reference architecture** (complete app with web UI) | [Setup](agentlib/reference-architecture/README.md#run-it) | [<img src="https://skillicons.dev/icons?i=ts&theme=light" width="24" height="24">](agentlib/reference-architecture/README.md) |
 | **Restate agentlib** | [Setup](agentlib/template/README.md#run) | [<img src="https://skillicons.dev/icons?i=ts&theme=light" width="24" height="24">](agentlib/template/README.md) |
 | **TS DIY agents** | [📖](https://docs.restate.dev/ai-quickstart) | [<img src="https://skillicons.dev/icons?i=ts&theme=light" width="24" height="24">](typescript-restate-only/template/README.md) |
 | **Python DIY agents** | [📖](https://docs.restate.dev/ai-quickstart) | [<img src="https://skillicons.dev/icons?i=python&theme=light" width="24" height="24">](python-restate-only/template/README.md) |
