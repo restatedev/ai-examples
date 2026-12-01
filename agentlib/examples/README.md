@@ -439,7 +439,9 @@ curl --globoff "localhost:8080/InventoryAudit/audit" --json '{"job":"audit-1"}'
 [Code](src/lessons/17_mcp_tools.ts)
 
 `mcpTools` loads tools from a remote MCP server and journals the tool list and
-call results. This example uses the [Restate docs MCP server](https://docs.restate.dev/mcp).
+call results. This example uses the
+[Restate docs MCP server](https://docs.restate.dev/develop/ai-assistant#restate-docs-as-mcp-server)
+at `https://docs.restate.dev/mcp`.
 
 ```sh
 curl "localhost:8080/DocsGuide/bob/ask" --json '{"question":"What is a virtual object?"}'

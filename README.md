@@ -9,6 +9,20 @@
 
 This repo contains a set of runnable examples of AI agents and workflows, using  **Durable Execution, state, and orchestration** via [Restate](https://restate.dev/) ([Github](https://github.com/restatedev/restate))
 
+## Agent reference architecture
+
+The **[agent reference architecture](agentlib/reference-architecture/README.md)** is a complete agent application on Restate and [agentlib](https://github.com/restatedev/agentlib), and the best starting point for an agent of your own. You chat with an agent in a web UI while it calls tools, runs commands in a sandbox, asks you for approval and hands tasks to child agents. Around the agent loop, it has a controller that queues, steers and interrupts turns, plus guardrails, memories, schedules, MCP servers and skills.
+
+Restate records every step in a journal: model calls, tool calls, approvals, timers and the messages between agents. When the service crashes or you deploy a new version, a turn continues from its last completed step instead of starting over.
+
+<img src="agentlib/reference-architecture/docs/images/architecture.svg" alt="A client sends messages through Restate to the Agent object, which starts and signals turns in the AgentSession object. AgentSession calls models and tools." width="900px"/>
+
+Use it in one of three ways:
+
+- **[Run it](agentlib/reference-architecture/README.md#run-it)** and try to break it: stop the service in the middle of a turn, approve a tool call after a restart, or miss a schedule.
+- **[Start your own agent from it](agentlib/reference-architecture/README.md#customize-it)**: add tools, connect your own services and MCP servers, and change the UI.
+- **[Build your own harness](agentlib/reference-architecture/README.md#build-your-own-harness-on-restate)** on Restate, with or without agentlib, and keep the controller, the queue, approvals and the UI.
+
 ## Why Restate?
 
 Restate is a durable runtime for agents and backends. It gives you:
@@ -27,11 +41,9 @@ Restate is a durable runtime for agents and backends. It gives you:
 ## How to build agents with Restate?
 There are three ways to build durable agents with Restate. **We recommend the first two:**
 
-1. **[agentlib](agentlib/examples/README.md)**: Start here for initial proofs of concept, simple agents, or any agent whose logic fits agentlib's abstractions.
-2. **Custom / DIY**: Build directly on Restate when you need custom agent logic or more control. Use the **[agent reference architecture](agentlib/reference-architecture/README.md)** as a starting point, and [replace agentlib with your own agent loop](agentlib/reference-architecture/README.md#build-your-own-harness-on-restate).
+1. **[agentlib](agentlib/examples/README.md)**: Start here. agentlib is Restate's durable agent harness for TypeScript, for responsive agents built on fast durable execution and Restate's signals, state and durable calls. The [examples](agentlib/examples/README.md) introduce it one feature at a time, and the **[agent reference architecture](agentlib/reference-architecture/README.md)** is a complete application built on it, with a web UI.
+2. **Custom / DIY**: Build directly on Restate when you need custom agent logic or more control. You can use the agent reference architecture as a starting point for your own harness: [replace agentlib with your own agent loop](agentlib/reference-architecture/README.md#build-your-own-harness-on-restate) and keep the rest of the application.
 3. **An agent SDK integration**: Use Restate with frameworks such as Vercel AI, OpenAI Agents, Google ADK, Pydantic AI, or LangChain. See the templates and examples below.
-
-The reference architecture runs on agentlib, so it also shows how to build the application around an agentlib agent: session management, queuing, steering, interruption, approvals, and a web UI.
 
 ## Using AI coding tools
 
@@ -46,6 +58,7 @@ Restate integrates with popular Agent SDKs and with all LLM SDKs (only abstracti
 
 | Integration | Quickstart | Template |
 | ------------------------------------ | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| **Agent reference architecture** (complete app with web UI) | [Setup](agentlib/reference-architecture/README.md#run-it) | [<img src="https://skillicons.dev/icons?i=ts&theme=light" width="24" height="24">](agentlib/reference-architecture/README.md) |
 | **Restate agentlib** | [Setup](agentlib/template/README.md#run) | [<img src="https://skillicons.dev/icons?i=ts&theme=light" width="24" height="24">](agentlib/template/README.md) |
 | **TS DIY agents** | [📖](https://docs.restate.dev/ai-quickstart) | [<img src="https://skillicons.dev/icons?i=ts&theme=light" width="24" height="24">](typescript-restate-only/template/README.md) |
 | **Python DIY agents** | [📖](https://docs.restate.dev/ai-quickstart) | [<img src="https://skillicons.dev/icons?i=python&theme=light" width="24" height="24">](python-restate-only/template/README.md) |

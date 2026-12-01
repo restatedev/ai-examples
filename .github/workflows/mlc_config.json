@@ -9,5 +9,13 @@
     {
       "pattern": "^https://docs\\.restate\\.dev/agentlib([/?#]|$)"
     }
+  ],
+  "retryOn429": true,
+  "retryCount": 3,
+  "fallbackRetryDelay": "10s",
+  "aliveStatusCodes": [
+    200,
+    206,
+    503
   ]
 }
