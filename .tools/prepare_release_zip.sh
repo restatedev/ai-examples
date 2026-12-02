@@ -41,10 +41,10 @@ create_release_zip python-restate-only/template python-restate-agent-template
 create_release_zip python-restate-only/examples python-restate-agent-examples
 
 
-# agentlib examples
-create_release_zip agentlib/template typescript-agentlib-template
-create_release_zip agentlib/examples typescript-agentlib-examples
-create_release_zip agentlib/reference-architecture typescript-agentlib-reference-architecture
+# Restate Harness examples
+create_release_zip restate-harness/template typescript-restate-harness-template
+create_release_zip restate-harness/examples typescript-restate-harness-examples
+create_release_zip restate-harness/reference-architecture typescript-restate-harness-reference-architecture
 
 # Vercel AI examples
 create_release_zip vercel-ai/template typescript-vercel-ai-template

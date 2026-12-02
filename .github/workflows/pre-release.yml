@@ -7,8 +7,8 @@ on:
         description: "sdk-typescript version (without prepending v). Leave empty if you do not want to update it."
         required: false
         type: string
-      agentlibVersion:
-        description: "agentlib version (without prepending v). Leave empty if you do not want to update it."
+      harnessVersion:
+        description: "Restate Harness version (without prepending v). Leave empty if you do not want to update it."
         required: false
         type: string
       sdkPythonVersion:
@@ -34,9 +34,9 @@ jobs:
         uses: actions/checkout@v3.7.0
 
 
-      # Bump TypeScript SDK and agentlib
+      # Bump TypeScript SDK and Restate Harness
       - uses: actions/setup-node@v3.9.1
-        if: inputs.sdkTypescriptVersion != '' || inputs.agentlibVersion != ''
+        if: inputs.sdkTypescriptVersion != '' || inputs.harnessVersion != ''
         with:
           node-version: "22.x"
           registry-url: "https://registry.npmjs.org"
@@ -45,13 +45,13 @@ jobs:
         env:
           SDK_TYPESCRIPT_VERSION: ${{ inputs.sdkTypescriptVersion }}
         run: ./.tools/update_node_examples.sh "$SDK_TYPESCRIPT_VERSION"
-      - name: Bump agentlib
-        if: inputs.agentlibVersion != ''
+      - name: Bump Restate Harness
+        if: inputs.harnessVersion != ''
         env:
-          AGENTLIB_VERSION: ${{ inputs.agentlibVersion }}
-        run: ./.tools/update_agentlib_examples.sh "$AGENTLIB_VERSION"
+          HARNESS_VERSION: ${{ inputs.harnessVersion }}
+        run: ./.tools/update_harness_examples.sh "$HARNESS_VERSION"
       - name: Run Node tests
-        if: inputs.sdkTypescriptVersion != '' || inputs.agentlibVersion != ''
+        if: inputs.sdkTypescriptVersion != '' || inputs.harnessVersion != ''
         run: ./.tools/run_node_tests.sh
 
       # Bump Python SDK
@@ -71,8 +71,8 @@ jobs:
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@v5.0.3
         with:
-          title: "[GithubActions] Update ${{ inputs.sdkTypescriptVersion != '' && format('SDK-Typescript {0} ', inputs.sdkTypescriptVersion) }}${{ inputs.agentlibVersion != '' && format('agentlib {0} ', inputs.agentlibVersion) }}${{ inputs.sdkPythonVersion != '' && format('SDK-Python {0} ', inputs.sdkPythonVersion) }}"
-          commit-message: "[GithubActions] Update ${{ inputs.sdkTypescriptVersion != '' && format('SDK-Typescript {0} ', inputs.sdkTypescriptVersion) }}${{ inputs.agentlibVersion != '' && format('agentlib {0} ', inputs.agentlibVersion) }}${{ inputs.sdkPythonVersion != '' && format('SDK-Python {0} ', inputs.sdkPythonVersion) }}"
+          title: "[GithubActions] Update ${{ inputs.sdkTypescriptVersion != '' && format('SDK-Typescript {0} ', inputs.sdkTypescriptVersion) }}${{ inputs.harnessVersion != '' && format('Restate Harness {0} ', inputs.harnessVersion) }}${{ inputs.sdkPythonVersion != '' && format('SDK-Python {0} ', inputs.sdkPythonVersion) }}"
+          commit-message: "[GithubActions] Update ${{ inputs.sdkTypescriptVersion != '' && format('SDK-Typescript {0} ', inputs.sdkTypescriptVersion) }}${{ inputs.harnessVersion != '' && format('Restate Harness {0} ', inputs.harnessVersion) }}${{ inputs.sdkPythonVersion != '' && format('SDK-Python {0} ', inputs.sdkPythonVersion) }}"
           add-paths: |
             **/package.json
             **/package-lock.json
