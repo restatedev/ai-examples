@@ -44,11 +44,11 @@ function bump_restate_sdk_deps() {
     done
 }
 
-# agentlib examples
-bump_restate_sdk_deps "$PROJECT_ROOT/agentlib/template"
-bump_restate_sdk_deps "$PROJECT_ROOT/agentlib/examples"
+# Restate Harness examples
+bump_restate_sdk_deps "$PROJECT_ROOT/restate-harness/template"
+bump_restate_sdk_deps "$PROJECT_ROOT/restate-harness/examples"
 for workspace in packages/libs/types packages/libs/client packages/libs/core packages/apps/web; do
-    bump_restate_sdk_deps "$PROJECT_ROOT/agentlib/reference-architecture" "$workspace"
+    bump_restate_sdk_deps "$PROJECT_ROOT/restate-harness/reference-architecture" "$workspace"
 done
 
 # Vercel AI TypeScript examples
