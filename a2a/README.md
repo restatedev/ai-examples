@@ -45,7 +45,7 @@ This example shows how to run a weather agent (Restate+Google ADK) and use the A
    ```
 3. Go to the Restate UI at `http://localhost:9070`. Click on `register deployment`. And fill in the agent url `http://localhost:9080/restate/v1` (for the reimbursement agent).
 
-   ![Register service](./docs/images/register_deployment.png)
+   ![Register service](.github/img/register_deployment.png)
 
 4. Click on the `WeatherAgentA2AServer/process_request` handler of the registered service and send a request using the A2A protocol:
 
@@ -256,7 +256,7 @@ Approve the reimbursement.
 
 You can have a look at the Restate UI at `http://localhost:9070/ui/invocations` to see the end-to-end flow:
 
-<img src="https://raw.githubusercontent.com/restatedev/ai-examples/refs/heads/main/doc/img/a2a/long-running-task.png" alt="Restate UI" width="1200"/>
+<img src=".github/img/long-running-task.png" alt="Restate UI" width="1200"/>
 
 We see how the A2A server called the task object. The task object then called the `invoke` method of the reimbursement agent, which then called the LLM to process the request.
 We see how it waited for the human approval and then continued with the reimbursement process.
@@ -376,7 +376,7 @@ curl localhost:8080/ReimbursementAgentA2AServer/process_request \
 The Durable Task Object stores the Task data in Restate's embedded K/V store.
 We can query the K/V store via the UI. Have a look at the task progress in the Restate UI at `http://localhost:9070/ui/state`:
 
-<img src="https://raw.githubusercontent.com/restatedev/ai-examples/refs/heads/main/doc/img/a2a/restate_ui_task_state.png" alt="Restate UI" width="1000"/>
+<img src=".github/img/restate_ui_task_state.png" alt="Restate UI" width="1000"/>
 
 #### Cancel a Task
 
@@ -479,6 +479,6 @@ curl localhost:8080/ReimbursementAgentA2AServer/process_request \
 
 The UI also shows the task as canceled in the state tab and in the journal overview of the long-running task:
 
-<img src="https://raw.githubusercontent.com/restatedev/ai-examples/refs/heads/main/doc/img/a2a/cancel_journal.png" alt="Restate UI" width="1200"/>
+<img src=".github/img/cancel_journal.png" alt="Restate UI" width="1200"/>
 
 This is implemented via Restate's [cancel task API](https://docs.restate.dev/develop/python/service-communication#cancel-an-invocation).

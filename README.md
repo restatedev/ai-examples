@@ -20,7 +20,7 @@ Restate is a durable runtime for agents and backends. It gives you:
 - ✅ **Production safety**: Approvals, timeouts, rollbacks, and escalation without callback plumbing
 
 
-<img src="/doc/img/patterns/parallel_tools.png" alt="Restate UI - trace of agent with parallel tools" width="900px"/>
+<img src=".github/img/parallel_tools.png" alt="Restate UI - trace of agent with parallel tools" width="900px"/>
 <br/>
 <caption><em>Restate UI showing an agent execution with parallel tool calls</em></caption>
 

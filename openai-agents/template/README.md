@@ -5,7 +5,7 @@ Use the OpenAI Agent SDK to implement your agent, and let Restate handle the per
 
 The example is an agent that can search for the weather in certain city.
 
-<img src="https://raw.githubusercontent.com/restatedev/ai-examples/refs/heads/main/doc/img/get-started-openai/invocation_ui.png" alt="Using Agent SDK - journal" width="1200px"/>
+<img src=".github/img/invocation_ui.png" alt="Using Agent SDK - journal" width="1200px"/>
 
 ## Running the example
 
@@ -39,7 +39,7 @@ Check out the [AI Quickstart](https://docs.restate.dev/ai-quickstart) to run thi
 
 Check the Restate UI (`http://localhost:9080`) to see the journals of your invocations.
 
-<img src="https://raw.githubusercontent.com/restatedev/ai-examples/refs/heads/main/doc/img/get-started-openai/detailed_invocation_ui.png" alt="Using Agent SDK - journal" width="1200px"/>
+<img src=".github/img/detailed_invocation_ui.png" alt="Using Agent SDK - journal" width="1200px"/>
 
 ## Integrating Restate with the OpenAI Python Agent SDK
 
