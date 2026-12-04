@@ -1,0 +1,41 @@
+{
+  "name": "restate-harness-always-on-agents",
+  "version": "0.0.1",
+  "private": true,
+  "description": "An always-on team of agents on Restate: a profile owns personas and routines; each persona is its own durable object.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.21.1"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.web.json && npm run bundle",
+    "bundle": "esbuild ui/web/main.tsx --bundle --jsx=automatic --define:process.env.NODE_ENV='\"production\"' --minify --format=esm --target=es2022 --outdir=ui/dist --entry-names=app --asset-names=assets/[name]-[hash] --loader:.woff2=file --loader:.woff=file",
+    "dev": "tsx watch src/app.ts",
+    "app": "tsx src/app.ts",
+    "ui": "npm run bundle && tsx ui/server.ts",
+    "sample-team": "tsx scripts/sample-team.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/openai": "4.0.13",
+    "@restatedev/harness": "^0.4.0",
+    "@restatedev/restate-sdk": "^1.18.4",
+    "@restatedev/restate-sdk-clients": "^1.18.4",
+    "@restatedev/restate-sdk-gen": "^1.18.4",
+    "tsx": "^4.23.13",
+    "ws": "8.18.3",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@fontsource-variable/source-sans-3": "5.3.0",
+    "@shadcn/react": "0.2.1",
+    "@types/node": "^22",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "@types/ws": "8.18.1",
+    "esbuild": "0.27.3",
+    "lucide-react": "1.28.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "typescript": "^5.9.3"
+  }
+}

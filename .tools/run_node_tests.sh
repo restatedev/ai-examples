@@ -19,6 +19,7 @@ npm_install_check $PROJECT_ROOT/vercel-ai/tour-of-agents
 npm_install_check "$PROJECT_ROOT/restate-harness/template"
 npm_install_check "$PROJECT_ROOT/restate-harness/examples"
 npm_install_check "$PROJECT_ROOT/restate-harness/reference-architecture"
+npm_install_check "$PROJECT_ROOT/restate-harness/always-on-agents"
 
 # Restate-only examples
 npm_install_check $PROJECT_ROOT/typescript-restate-only/template

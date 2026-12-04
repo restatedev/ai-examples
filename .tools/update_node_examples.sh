@@ -47,6 +47,7 @@ function bump_restate_sdk_deps() {
 # Restate Harness examples
 bump_restate_sdk_deps "$PROJECT_ROOT/restate-harness/template"
 bump_restate_sdk_deps "$PROJECT_ROOT/restate-harness/examples"
+bump_restate_sdk_deps "$PROJECT_ROOT/restate-harness/always-on-agents"
 for workspace in packages/libs/types packages/libs/client packages/libs/core packages/apps/web; do
     bump_restate_sdk_deps "$PROJECT_ROOT/restate-harness/reference-architecture" "$workspace"
 done
