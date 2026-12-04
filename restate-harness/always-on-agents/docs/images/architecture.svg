@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="648" viewBox="0 0 1040 648" role="img" aria-labelledby="title desc">
+<title id="title">Always-on agents architecture</title>
+<desc id="desc">You use the web UI to post to the Lobby, add tasks to the Board, chat with a persona, and answer approvals on the Profile. App events reach the Profile's ingest handler. The Lobby, the Board and the Profile send work to the persona objects: mentions, tasks and comments, routines and events. Personas send back answers, claims and comments, feed entries and approvals. Chief asks Scout and Triage and waits for their reports. Chief messages teammates through the Requests service, which runs their turns and sends their replies back. Scout runs researchers in parallel. Triage and the researchers call the sample apps on the World object.</desc>
+<style>
+:root{--bg:#ffffff;--ink:#0b1230;--muted:#5b6478;--line:#cfd6e2;--box:#f5f8fc;--edge:#d3dae6;--accent:#3258ff;--accent-bg:#eef2ff}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--ink:#e6edf3;--muted:#9198a1;--line:#30363d;--box:#161b22;--edge:#3d444d;--accent:#7b93ff;--accent-bg:#161d3d}}
+svg{background:var(--bg)}
+text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:15px;fill:var(--ink)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+.name{font-size:16px;font-weight:600}
+.lane{font-size:14px;font-weight:600}
+.note{font-size:13px;fill:var(--muted)}
+.accent{fill:var(--accent)}
+.box{fill:var(--box);stroke:var(--edge);stroke-width:1.5}
+.obj{fill:var(--bg);stroke:var(--edge);stroke-width:1.5}
+.restate{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5}
+.group{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:5 4}
+.flow{fill:none;stroke:var(--muted);stroke-width:1.5}
+.signal{fill:none;stroke:var(--accent);stroke-width:1.75}
+.head-accent{fill:var(--accent)}
+.head-muted{fill:var(--muted)}
+</style>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path class="head-accent" d="M0,1 L9,5 L0,9 z"/></marker>
+  <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path class="head-muted" d="M0,1 L9,5 L0,9 z"/></marker>
+</defs>
+
+<!-- You -->
+<rect class="box" x="24" y="80" width="128" height="436" rx="8"/>
+<text class="name" x="88" y="290" text-anchor="middle">Web UI</text>
+<text class="note" x="88" y="312" text-anchor="middle">or curl</text>
+
+<!-- Restate -->
+<rect class="restate" x="196" y="24" width="820" height="516" rx="12"/>
+<text class="lane accent" x="216" y="52">Restate</text>
+
+<!-- Where work comes from -->
+<rect class="obj" x="220" y="80" width="140" height="88" rx="8"/>
+<text class="name" x="290" y="108" text-anchor="middle">Lobby</text>
+<text class="mono note" x="290" y="130" text-anchor="middle">me</text>
+<text class="note" x="290" y="152" text-anchor="middle">the room</text>
+
+<rect class="obj" x="220" y="254" width="140" height="88" rx="8"/>
+<text class="name" x="290" y="282" text-anchor="middle">Board</text>
+<text class="mono note" x="290" y="304" text-anchor="middle">me</text>
+<text class="note" x="290" y="326" text-anchor="middle">tasks</text>
+
+<rect class="obj" x="220" y="428" width="140" height="88" rx="8"/>
+<text class="name" x="290" y="456" text-anchor="middle">Profile</text>
+<text class="mono note" x="290" y="478" text-anchor="middle">me</text>
+<text class="note" x="290" y="500" text-anchor="middle">the account</text>
+
+<!-- You to the objects -->
+<path class="signal" d="M152,124 L218,124" marker-end="url(#arrow)"/>
+<text class="note" x="186" y="114" text-anchor="middle">post</text>
+<path class="signal" d="M152,298 L218,298" marker-end="url(#arrow)"/>
+<text class="note" x="186" y="288" text-anchor="middle">tasks</text>
+<path class="signal" d="M152,472 L218,472" marker-end="url(#arrow)"/>
+<text class="note" x="186" y="462" text-anchor="middle">approve</text>
+<path class="signal" d="M152,211 L518,211" marker-end="url(#arrow)"/>
+<text class="note" x="290" y="201" text-anchor="middle">chat, steer, stop</text>
+
+<!-- App events -->
+<rect class="box" x="220" y="568" width="140" height="60" rx="8"/>
+<text class="name" x="290" y="594" text-anchor="middle">App events</text>
+<text class="note" x="290" y="615" text-anchor="middle">Slack, GitHub, …</text>
+<path class="signal" d="M290,568 L290,518" marker-end="url(#arrow)"/>
+<text class="note" x="298" y="550">ingest</text>
+
+<!-- Work in, results out -->
+<path class="signal" d="M360,110 L518,110" marker-end="url(#arrow)"/>
+<text class="note" x="440" y="100" text-anchor="middle">@mentions</text>
+<path class="flow" d="M520,138 L362,138" marker-end="url(#arrow-muted)"/>
+<text class="note" x="440" y="158" text-anchor="middle">answers</text>
+
+<path class="signal" d="M360,284 L518,284" marker-end="url(#arrow)"/>
+<text class="note" x="440" y="274" text-anchor="middle">new tasks, comments</text>
+<path class="flow" d="M520,312 L362,312" marker-end="url(#arrow-muted)"/>
+<text class="note" x="440" y="332" text-anchor="middle">claims, comments</text>
+
+<path class="signal" d="M360,458 L518,458" marker-end="url(#arrow)"/>
+<text class="note" x="440" y="448" text-anchor="middle">routines, events</text>
+<path class="flow" d="M520,486 L362,486" marker-end="url(#arrow-muted)"/>
+<text class="note" x="440" y="506" text-anchor="middle">feed, approvals</text>
+
+<!-- The personas -->
+<text class="lane accent" x="520" y="84">Personas</text>
+<rect class="group" x="520" y="92" width="192" height="416" rx="10"/>
+
+<rect class="obj" x="560" y="124" width="136" height="72" rx="8"/>
+<text class="name" x="628" y="154" text-anchor="middle">Chief</text>
+<text class="mono note" x="628" y="178" text-anchor="middle">Persona/chief</text>
+
+<rect class="obj" x="560" y="262" width="136" height="72" rx="8"/>
+<text class="name" x="628" y="292" text-anchor="middle">Scout</text>
+<text class="mono note" x="628" y="316" text-anchor="middle">Persona/scout</text>
+
+<rect class="obj" x="560" y="400" width="136" height="72" rx="8"/>
+<text class="name" x="628" y="430" text-anchor="middle">Triage</text>
+<text class="mono note" x="628" y="454" text-anchor="middle">Persona/triage</text>
+
+<!-- Chief asks and waits -->
+<path class="signal" d="M560,184 L540,184 L540,436 L558,436" marker-end="url(#arrow)"/>
+<path class="signal" d="M540,298 L558,298" marker-end="url(#arrow)"/>
+<text class="note" x="550" y="236">ask, waits</text>
+
+<!-- Workers and apps -->
+<rect class="obj" x="836" y="116" width="156" height="88" rx="8"/>
+<text class="name" x="914" y="144" text-anchor="middle">Requests</text>
+<text class="note" x="914" y="168" text-anchor="middle">runs teammates' turns,</text>
+<text class="note" x="914" y="188" text-anchor="middle">collects their replies</text>
+
+<rect class="obj" x="848" y="242" width="156" height="88" rx="8"/>
+<rect class="obj" x="842" y="248" width="156" height="88" rx="8"/>
+<rect class="obj" x="836" y="254" width="156" height="88" rx="8"/>
+<text class="name" x="914" y="290" text-anchor="middle">Researcher</text>
+<text class="note" x="914" y="314" text-anchor="middle">one per topic</text>
+
+<rect class="obj" x="836" y="392" width="156" height="88" rx="8"/>
+<text class="name" x="914" y="420" text-anchor="middle">World</text>
+<text class="mono note" x="914" y="442" text-anchor="middle">me</text>
+<text class="note" x="914" y="464" text-anchor="middle">sample GitHub, web</text>
+
+<path class="signal" d="M696,148 L834,148" marker-end="url(#arrow)"/>
+<text class="note" x="766" y="138" text-anchor="middle">message</text>
+<path class="flow" d="M836,172 L698,172" marker-end="url(#arrow-muted)"/>
+<text class="note" x="766" y="192" text-anchor="middle">replies</text>
+
+<path class="signal" d="M696,298 L834,298" marker-end="url(#arrow)"/>
+<text class="note" x="766" y="288" text-anchor="middle">research</text>
+
+<path class="flow" d="M696,436 L834,436" marker-end="url(#arrow-muted)"/>
+<text class="note" x="766" y="426" text-anchor="middle">tools</text>
+
+<path class="flow" d="M914,342 L914,390" marker-end="url(#arrow-muted)"/>
+<text class="note" x="922" y="371">tools</text>
+</svg>

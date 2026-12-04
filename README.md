@@ -121,11 +121,12 @@ Restate integrates with popular Agent SDKs and with all LLM SDKs (only abstracti
 
 ## Advanced Examples
 
-Larger, end-to-end applications showing how Restate holds up in real-world agentic systems. All but the first are in separate repos.
+Larger, end-to-end applications showing how Restate holds up in real-world agentic systems. All but the first two are in separate repos.
 
 | Example                                                                                                                                                      | Code |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------|------|
 | **Agent reference architecture**: Custom agents with session management, queuing, steering, interruption, approvals, and parallel tools and subagents, built on Restate Harness with a web UI | [<img src="https://skillicons.dev/icons?i=ts&theme=light" width="24" height="24">](restate-harness/reference-architecture/README.md) |
+| **Always-on agents**: A team of personas that works in the background: routines, a shared lobby with @mentions, a task board, approvals, and personas that delegate to each other and to parallel researchers, built on Restate Harness with a web UI | [<img src="https://skillicons.dev/icons?i=ts&theme=light" width="24" height="24">](restate-harness/always-on-agents/README.md) |
 | **Coding agent**: orchestrates multi-turn conversations and coordinates subagents over sandboxed task execution                                              | [<img src="https://skillicons.dev/icons?i=ts&theme=light" width="24" height="24">](https://github.com/igalshilman/agent47) |
 | **Deep Research Agent**: Autonomous multi-day research agent (news digests, human-approved plans, parallel investigations) with Restate + LangChain + Tavily | [<img src="https://skillicons.dev/icons?i=python&theme=light" width="24" height="24">](https://github.com/gvdongen/resilient-research-agent) |
 | **Supervisor Agent**: Supervisor pattern with policy gates, audit trails, and escalation ladders for security remediation workflows                          | [<img src="https://skillicons.dev/icons?i=ts&theme=light" width="24" height="24">](https://github.com/gvdongen/resilient-supervisor-agent) |

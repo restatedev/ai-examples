@@ -8,3 +8,4 @@ dist
 **/.python-version
 **/.claude/settings.local.json
 **/test_examples.sh
+**/restate-data
