@@ -1,0 +1,21 @@
+{
+  "name": "battle-training-agent",
+  "version": "1.0.0",
+  "description": "Typed REST and MCP integration example for battle.training in Restate AI examples",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "test": "node --experimental-strip-types --test src/battleTrainingClient.test.ts"
+  },
+  "keywords": [
+    "battle.training",
+    "mcp",
+    "restate",
+    "ai-agents"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
